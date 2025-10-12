@@ -90,7 +90,11 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
             style={{
               backfaceVisibility: "hidden",
               transform: "rotateY(180deg)",
-              background: "linear-gradient(135deg, hsl(215, 90%, 55%) 0%, hsl(215, 90%, 45%) 100%)",
+              background: card.id === 'swiss-founders-fund' 
+                ? "linear-gradient(135deg, #E63946 0%, #C1121F 100%)" // Red from Swiss flag
+                : card.id === 'deskimo'
+                ? "linear-gradient(135deg, #1E6FD9 0%, #1557B0 100%)" // Blue from Deskimo logo
+                : "linear-gradient(135deg, #8B3A4A 0%, #6B2A3A 100%)", // Deep red from GuestReady logo
             }}
           >
             <div className="flex flex-col items-center justify-center h-full p-8 space-y-6 text-white">
