@@ -362,13 +362,14 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
 
         {/* Tap hint - positioned below the flippable container */}
         {card.promo && !showPromo && (
-          <div className="flex items-center justify-center min-h-[40px]">
+          <div className="flex items-center justify-center">
             <div 
-              className="flex items-center justify-center gap-2 text-muted-foreground cursor-pointer hover-elevate active-elevate-2 p-2 rounded-lg transition-all"
+              className="flex items-center justify-center gap-2 text-foreground cursor-pointer hover-elevate active-elevate-2 px-6 py-3 rounded-lg border border-border bg-card transition-all"
               onClick={handleFlip}
               data-testid="button-show-promo"
             >
-              <p className="text-xs">
+              <ChevronRight className="w-4 h-4" />
+              <p className="text-sm font-medium">
                 {card.id === 'sff' ? 'Tap to see more info on SFF' : 'Tap for exclusive offer'}
               </p>
             </div>
