@@ -100,10 +100,9 @@ function generateVCard(contact: any, card: any, connectionNote?: string): string
     lines.push(`URL:${contact.website}`);
   }
 
-  // LinkedIn - iOS-compatible format with custom label
+  // LinkedIn - iOS social profile format
   if (contact.linkedin) {
-    lines.push(`item2.URL:${contact.linkedin}`);
-    lines.push(`item2.X-ABLabel:LinkedIn`);
+    lines.push(`X-SOCIALPROFILE;TYPE=linkedin:${contact.linkedin}`);
   }
 
   // Profile photo - use URI with proper iOS format
