@@ -122,22 +122,22 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
           </div>
         </div>
 
-        {/* Swipeable content area - fixed container */}
-        <div className="relative overflow-hidden">
-          <AnimatePresence mode="wait" initial={false}>
-            {!showPromo ? (
-              <motion.div
-                key="contact"
-                initial={{ x: 0 }}
-                animate={{ x: 0 }}
-                exit={{ x: -400, opacity: 0 }}
-                transition={{ duration: 0.3 }}
-                drag={card.promo ? "x" : false}
-                dragConstraints={{ left: 0, right: 0 }}
-                dragElastic={1}
-                onDragEnd={handleDragEnd}
-                className="w-full"
-              >
+        {/* Swipeable content area - fixed height container */}
+        <div className="relative" style={{ minHeight: "450px" }}>
+          <AnimatePresence initial={false}>
+            <motion.div
+              key={showPromo ? "promo" : "contact"}
+              initial={{ x: showPromo ? 400 : -400, opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+              exit={{ x: showPromo ? -400 : 400, opacity: 0 }}
+              transition={{ duration: 0.3 }}
+              drag={card.promo ? "x" : false}
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={1}
+              onDragEnd={handleDragEnd}
+              className="w-full absolute inset-0"
+            >
+              {!showPromo ? (
                 <div className="space-y-4">
                   {/* Contact information card */}
                   <Card className="p-6 space-y-4">
@@ -248,40 +248,13 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
                       </div>
                     </a>
                   </Card>
-
-                  {/* Swipe hint - only show if there's a promo */}
-                  {card.promo && (
-                    <div 
-                      className="flex items-center justify-center gap-2 text-muted-foreground cursor-pointer hover-elevate active-elevate-2 p-2 rounded-lg transition-all"
-                      onClick={() => setShowPromo(true)}
-                      data-testid="button-show-promo"
-                    >
-                      <p className="text-xs">
-                        {card.id === 'sff' ? 'For more info on SFF, swipe left' : 'Swipe left for exclusive offer'}
-                      </p>
-                      <ChevronRight className="w-4 h-4 animate-pulse" />
-                    </div>
-                  )}
                 </div>
-              </motion.div>
-            ) : (
-              <motion.div
-                key="promo"
-                initial={{ x: 400, opacity: 0 }}
-                animate={{ x: 0, opacity: 1 }}
-                exit={{ x: 400, opacity: 0 }}
-                transition={{ duration: 0.3 }}
-                drag="x"
-                dragConstraints={{ left: 0, right: 0 }}
-                dragElastic={1}
-                onDragEnd={handleDragEnd}
-                className="w-full"
-              >
+              ) : (
                 <div className="space-y-4">
-                  {/* Promo card */}
+                  {/* Promo card - same height as contact card */}
                   {card.promo && (
-                    <div
-                      className="rounded-2xl shadow-xl p-8"
+                    <Card 
+                      className="p-8 flex flex-col items-center justify-center"
                       style={{
                         background: card.id === 'sff' 
                           ? "linear-gradient(135deg, #E63946 0%, #C1121F 100%)"
@@ -290,9 +263,10 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
                           : card.id === 'rentalready'
                           ? "linear-gradient(135deg, #3D4F6D 0%, #2C3A52 100%)"
                           : "linear-gradient(135deg, #8B3A4A 0%, #6B2A3A 100%)",
+                        minHeight: "420px"
                       }}
                     >
-                      <div className="flex flex-col items-center justify-center space-y-6 text-white">
+                      <div className="flex flex-col items-center justify-center space-y-6 text-white w-full">
                         {/* Promo title */}
                         <div className="text-center space-y-2">
                           <h3 className="text-2xl font-bold tracking-tight">
@@ -343,22 +317,39 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
                           </div>
                         )}
                       </div>
-                    </div>
+                    </Card>
                   )}
-
-                  {/* Swipe hint */}
-                  <div 
-                    className="flex items-center justify-center gap-2 text-white cursor-pointer hover:opacity-100 transition-all p-2 rounded-lg"
-                    onClick={() => setShowPromo(false)}
-                    data-testid="button-show-contact"
-                  >
-                    <ChevronRight className="w-4 h-4 rotate-180 animate-pulse" />
-                    <p className="text-xs opacity-90">Swipe right for contact details</p>
-                  </div>
                 </div>
-              </motion.div>
-            )}
+              )}
+            </motion.div>
           </AnimatePresence>
+
+          {/* Swipe hint - always positioned below the fixed container */}
+          <div className="absolute" style={{ top: "460px", left: 0, right: 0 }}>
+            {card.promo && (
+              showPromo ? (
+                <div 
+                  className="flex items-center justify-center gap-2 text-foreground cursor-pointer hover-elevate active-elevate-2 p-2 rounded-lg transition-all"
+                  onClick={() => setShowPromo(false)}
+                  data-testid="button-show-contact"
+                >
+                  <ChevronRight className="w-4 h-4 rotate-180 animate-pulse" />
+                  <p className="text-xs">Swipe right for contact details</p>
+                </div>
+              ) : (
+                <div 
+                  className="flex items-center justify-center gap-2 text-muted-foreground cursor-pointer hover-elevate active-elevate-2 p-2 rounded-lg transition-all"
+                  onClick={() => setShowPromo(true)}
+                  data-testid="button-show-promo"
+                >
+                  <p className="text-xs">
+                    {card.id === 'sff' ? 'For more info on SFF, swipe left' : 'Swipe left for exclusive offer'}
+                  </p>
+                  <ChevronRight className="w-4 h-4 animate-pulse" />
+                </div>
+              )
+            )}
+          </div>
         </div>
 
         {/* Download button and Connection Note - Always visible below swipeable area */}
