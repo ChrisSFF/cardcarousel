@@ -1,0 +1,131 @@
+import { useState } from "react";
+import { QRCodeSVG } from "qrcode.react";
+import { BusinessCard } from "@shared/schema";
+import { motion } from "framer-motion";
+
+interface BusinessCardFlipProps {
+  card: BusinessCard;
+  isActive: boolean;
+}
+
+export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
+  const [isFlipped, setIsFlipped] = useState(false);
+  const cardUrl = `${window.location.origin}/${card.id}`;
+
+  const handleTap = () => {
+    if (isActive && card.promo) {
+      setIsFlipped(!isFlipped);
+    }
+  };
+
+  return (
+    <div 
+      className="relative w-full max-w-md mx-auto px-4"
+      style={{ perspective: "1000px", height: "580px" }}
+    >
+      <motion.div
+        className="relative w-full h-full cursor-pointer"
+        style={{ transformStyle: "preserve-3d" }}
+        animate={{ rotateY: isFlipped ? 180 : 0 }}
+        transition={{ duration: 0.6, ease: "easeInOut" }}
+        onClick={handleTap}
+        data-testid={`card-${card.id}`}
+      >
+        {/* Front of card */}
+        <div
+          className="absolute inset-0 rounded-2xl bg-card shadow-xl"
+          style={{ backfaceVisibility: "hidden" }}
+        >
+          <div className="flex flex-col items-center justify-center h-full p-8 space-y-6">
+            {/* Logo placeholder */}
+            <div className="flex items-center justify-center h-16 w-full">
+              <div className="text-2xl font-bold text-foreground tracking-tight">
+                {card.logoPlaceholder}
+              </div>
+            </div>
+
+            {/* QR Code */}
+            <div className="bg-white p-5 rounded-lg shadow-md" data-testid={`qr-code-${card.id}`}>
+              <QRCodeSVG
+                value={cardUrl}
+                size={200}
+                level="H"
+                includeMargin={false}
+              />
+            </div>
+
+            {/* Name and company */}
+            <div className="text-center space-y-2">
+              <h2 className="text-2xl font-semibold text-foreground tracking-tight">
+                Christian Mischler
+              </h2>
+              <p className="text-sm font-medium text-muted-foreground uppercase tracking-wide">
+                {card.company}
+              </p>
+            </div>
+
+            {/* Tap hint */}
+            {card.promo && (
+              <p className="text-xs text-muted-foreground mt-4">
+                Tap to see promotion
+              </p>
+            )}
+          </div>
+        </div>
+
+        {/* Back of card - Promotional content */}
+        {card.promo && (
+          <div
+            className="absolute inset-0 rounded-2xl shadow-xl"
+            style={{
+              backfaceVisibility: "hidden",
+              transform: "rotateY(180deg)",
+              background: "linear-gradient(135deg, hsl(215, 90%, 55%) 0%, hsl(215, 90%, 45%) 100%)",
+            }}
+          >
+            <div className="flex flex-col items-center justify-center h-full p-8 space-y-6 text-white">
+              {/* Promo title */}
+              <div className="text-center space-y-2">
+                <h3 className="text-2xl font-bold tracking-tight">
+                  {card.promo.title}
+                </h3>
+                <p className="text-sm opacity-95">
+                  {card.promo.description}
+                </p>
+              </div>
+
+              {/* Promo QR Code */}
+              <div className="bg-white p-5 rounded-lg shadow-lg" data-testid={`promo-qr-${card.id}`}>
+                <QRCodeSVG
+                  value={card.promo.qrCodeUrl}
+                  size={180}
+                  level="H"
+                  includeMargin={false}
+                />
+              </div>
+
+              {/* Voucher code */}
+              {card.promo.voucherCode && (
+                <div className="text-center space-y-2 mt-4">
+                  <p className="text-xs uppercase tracking-wider opacity-90">
+                    Voucher Code
+                  </p>
+                  <div className="bg-white/20 backdrop-blur-sm px-6 py-3 rounded-lg border border-white/30">
+                    <code className="text-2xl font-mono font-bold tracking-wider">
+                      {card.promo.voucherCode}
+                    </code>
+                  </div>
+                </div>
+              )}
+
+              {/* Tap hint */}
+              <p className="text-xs opacity-75 mt-4">
+                Tap to flip back
+              </p>
+            </div>
+          </div>
+        )}
+      </motion.div>
+    </div>
+  );
+}

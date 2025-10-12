@@ -1,0 +1,59 @@
+import { BusinessCard, ContactInfo } from "@shared/schema";
+
+// Shared contact information for Christian Mischler
+export const contactInfo: ContactInfo = {
+  firstName: "Christian",
+  lastName: "Mischler",
+  email: "christian@example.com",
+  phone: "+41 79 123 45 67",
+  linkedin: "https://www.linkedin.com/in/christianmischler",
+  website: "https://christianmischler.com",
+  note: "Looking forward to connecting!",
+  photoUrl: "/profile.svg",
+};
+
+// Business cards with different companies
+export const businessCards: BusinessCard[] = [
+  {
+    id: "swiss-founders-fund",
+    company: "Swiss Founders Fund",
+    logoPlaceholder: "SFF",
+    email: "christian@swissfounders.fund",
+    website: "https://swissfounders.fund",
+    jobTitle: "Partner",
+    promo: {
+      title: "Join Swiss Founders Fund",
+      description: "Empowering the next generation of Swiss entrepreneurs",
+      qrCodeUrl: "https://swissfounders.fund/apply",
+      voucherCode: "NETWORK2025",
+    },
+  },
+  {
+    id: "deskimo",
+    company: "Deskimo",
+    logoPlaceholder: "DESKIMO",
+    email: "christian@deskimo.com",
+    website: "https://deskimo.me",
+    jobTitle: "Co-Founder",
+    promo: {
+      title: "Try Deskimo Free",
+      description: "Find your perfect workspace, anywhere",
+      qrCodeUrl: "https://deskimo.me/new",
+      voucherCode: "WELCOME50",
+    },
+  },
+  {
+    id: "guestready",
+    company: "GuestReady",
+    logoPlaceholder: "GR",
+    email: "christian@guestready.com",
+    website: "https://guestready.com",
+    jobTitle: "Advisor",
+    promo: {
+      title: "GuestReady Premium",
+      description: "Professional property management made simple",
+      qrCodeUrl: "https://guestready.com/get-started",
+      voucherCode: "PREMIUM100",
+    },
+  },
+];
