@@ -343,7 +343,7 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
                           className="w-full bg-white text-foreground hover:bg-white/90 h-12 text-base font-semibold"
                           size="lg"
                         >
-                          Visit Website
+                          {card.id === 'deskimo' ? 'Get the app' : 'Visit Website'}
                           <ExternalLink className="w-5 h-5 ml-2" />
                         </Button>
                       </a>
