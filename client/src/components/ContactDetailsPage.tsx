@@ -59,27 +59,26 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
       const blob = await response.blob();
       const url = window.URL.createObjectURL(blob);
       
-      // Detect if user is on mobile device
+      // Create download link and trigger it
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${contact.firstName}_${contact.lastName}.vcf`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      
+      // Clean up after a short delay to ensure download starts
+      setTimeout(() => {
+        window.URL.revokeObjectURL(url);
+      }, 100);
+
+      // Detect if user is on mobile device for the message
       const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
       
-      if (isMobile) {
-        // On mobile, open vCard directly to trigger native contacts app
-        window.location.href = url;
-      } else {
-        // On desktop, download the file
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `${contact.firstName}_${contact.lastName}.vcf`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        window.URL.revokeObjectURL(url);
-      }
-
       toast({
-        title: "Opening contact...",
+        title: "Contact ready!",
         description: isMobile 
-          ? "Your native contacts app should open automatically."
+          ? "Tap the downloaded file to add to your contacts."
           : "The contact has been downloaded to your device.",
       });
     } catch (error) {
