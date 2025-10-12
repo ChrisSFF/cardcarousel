@@ -113,7 +113,7 @@ export function CardStack({ cards: initialCards }: CardStackProps) {
 
       {/* Swipe hint */}
       <p className="text-center text-xs text-muted-foreground mt-6">
-        Swipe to see next card
+        Swipe to show next card
       </p>
     </div>
   );
