@@ -26,7 +26,7 @@ export const businessCards: BusinessCard[] = [
       title: "Swiss Founders Fund",
       description: "Seed & Early Stage Investment Fund",
       qrCodeUrl: "https://www.sff.vc",
-      voucherCode: "Provide your information through sff.vc to get a chance to present your startup.",
+      voucherCode: "Submit your startup at sff.vc for a chance to be invited to pitch.",
     },
   },
   {
