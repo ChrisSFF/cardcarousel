@@ -17,7 +17,7 @@ export const businessCards: BusinessCard[] = [
   {
     id: "swiss-founders-fund",
     company: "Swiss Founders Fund",
-    logoPlaceholder: "SFF",
+    logoPlaceholder: "/sff-logo.png",
     email: "christian@swissfounders.fund",
     website: "https://swissfounders.fund",
     jobTitle: "Partner",

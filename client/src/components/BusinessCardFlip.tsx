@@ -37,11 +37,19 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
           style={{ backfaceVisibility: "hidden" }}
         >
           <div className="flex flex-col items-center justify-center h-full p-8 space-y-6">
-            {/* Logo placeholder */}
+            {/* Logo */}
             <div className="flex items-center justify-center h-16 w-full">
-              <div className="text-2xl font-bold text-foreground tracking-tight">
-                {card.logoPlaceholder}
-              </div>
+              {card.logoPlaceholder.startsWith('/') ? (
+                <img 
+                  src={card.logoPlaceholder} 
+                  alt={card.company}
+                  className="h-12 w-auto object-contain"
+                />
+              ) : (
+                <div className="text-2xl font-bold text-foreground tracking-tight">
+                  {card.logoPlaceholder}
+                </div>
+              )}
             </div>
 
             {/* QR Code */}
