@@ -86,3 +86,11 @@ Preferred communication style: Simple, everyday language.
 - tsx - TypeScript execution engine for development
 
 **Design Philosophy**: The application follows a "reference-based minimalist approach" emphasizing professional elegance, instant clarity, and touch-optimized interactions. Every UI element serves a functional purpose with no decorative clutter, suitable for high-stakes networking environments.
+
+### Privacy & Security
+
+**Search Engine Protection**: The application implements comprehensive protection against indexing to prevent sensitive contact information from being publicly discoverable:
+- **Meta Tags**: HTML head includes `noindex`, `nofollow`, `noarchive`, and `nosnippet` directives for all major search engines (Google, Bing, DuckDuckGo, Yahoo)
+- **Robots.txt**: Blocks all web crawlers including AI/LLM-specific bots (GPTBot, CCBot, Claude-Web, Google-Extended, anthropic-ai, cohere-ai, PerplexityBot, Bytespider, etc.)
+- **Scope**: Protection applies to both the card carousel (QR code) pages and all contact details pages
+- **Purpose**: Prevents organic exposure of personal contact information through search engines and AI training data collection
