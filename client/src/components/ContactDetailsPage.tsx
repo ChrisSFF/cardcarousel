@@ -123,7 +123,7 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
         </div>
 
         {/* Swipeable content area */}
-        <div className="relative" style={{ minHeight: "400px" }}>
+        <div className="relative overflow-hidden" style={{ minHeight: "400px" }}>
           <AnimatePresence mode="wait" initial={false}>
             {!showPromo ? (
               <motion.div
@@ -136,7 +136,7 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
                 dragConstraints={{ left: 0, right: 0 }}
                 dragElastic={1}
                 onDragEnd={handleDragEnd}
-                className="w-full"
+                className="w-full absolute inset-0"
               >
                 {/* Contact information card */}
                 <Card className="p-6 space-y-4">
@@ -303,7 +303,7 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
                 dragConstraints={{ left: 0, right: 0 }}
                 dragElastic={1}
                 onDragEnd={handleDragEnd}
-                className="w-full"
+                className="w-full absolute inset-0"
               >
                 {/* Promo card */}
                 {card.promo && (
