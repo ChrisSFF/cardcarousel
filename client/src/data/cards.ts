@@ -9,7 +9,7 @@ export const contactInfo: ContactInfo = {
   linkedin: "https://www.linkedin.com/in/christianmischler",
   website: "https://christianmischler.com",
   note: "Looking forward to connecting!",
-  photoUrl: "/profile.svg",
+  photoUrl: "/profile.jpg",
 };
 
 // Business cards with different companies

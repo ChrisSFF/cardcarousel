@@ -14,7 +14,7 @@ export function CardCarousel({ cards }: CardCarouselProps) {
   
   // Preload all card logos and profile image
   const logoUrls = cards.map(card => card.logoPlaceholder).filter(url => url.startsWith('/'));
-  const allImageUrls = [...logoUrls, '/profile.svg'];
+  const allImageUrls = [...logoUrls, '/profile.jpg'];
   const imagesLoaded = useImagePreloader(allImageUrls);
 
   const swipeConfidenceThreshold = 10000;
