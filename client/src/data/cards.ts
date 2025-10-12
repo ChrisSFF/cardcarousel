@@ -15,7 +15,7 @@ export const contactInfo: ContactInfo = {
 // Business cards with different companies
 export const businessCards: BusinessCard[] = [
   {
-    id: "swiss-founders-fund",
+    id: "sff",
     company: "Swiss Founders Fund",
     logoPlaceholder: "/sff-logo.png",
     email: "christian@swissfounders.fund",

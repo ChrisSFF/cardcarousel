@@ -44,7 +44,7 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
                   src={card.logoPlaceholder} 
                   alt={card.company}
                   className={`w-auto object-contain ${
-                    card.id === 'swiss-founders-fund' ? 'h-16' : 
+                    card.id === 'sff' ? 'h-16' : 
                     card.id === 'guestready' || card.id === 'rentalready' ? 'h-20' : 
                     'h-20'
                   }`}
@@ -94,7 +94,7 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
             style={{
               backfaceVisibility: "hidden",
               transform: "rotateY(180deg)",
-              background: card.id === 'swiss-founders-fund' 
+              background: card.id === 'sff' 
                 ? "linear-gradient(135deg, #E63946 0%, #C1121F 100%)" // Red from Swiss flag
                 : card.id === 'deskimo'
                 ? "linear-gradient(135deg, #1E6FD9 0%, #1557B0 100%)" // Blue from Deskimo logo
@@ -127,7 +127,7 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
               {/* Voucher code or additional text */}
               {card.promo.voucherCode && (
                 <div className="text-center space-y-2 mt-4">
-                  {card.id === 'swiss-founders-fund' || card.id === 'rentalready' ? (
+                  {card.id === 'sff' || card.id === 'rentalready' ? (
                     <p className="text-sm opacity-95 max-w-xs mx-auto leading-relaxed whitespace-pre-line">
                       {card.promo.voucherCode}
                     </p>
