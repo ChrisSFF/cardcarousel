@@ -43,7 +43,7 @@ export function CardCarousel({ cards }: CardCarouselProps) {
 
   const variants = {
     enter: (direction: number) => ({
-      x: direction > 0 ? 250 : -250,
+      x: direction > 0 ? 100 : -100,
       opacity: 0,
     }),
     center: {
@@ -53,7 +53,7 @@ export function CardCarousel({ cards }: CardCarouselProps) {
     },
     exit: (direction: number) => ({
       zIndex: 0,
-      x: direction < 0 ? 250 : -250,
+      x: direction < 0 ? 100 : -100,
       opacity: 0,
     }),
   };
