@@ -64,13 +64,13 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
               />
             </div>
 
-            {/* Name and company */}
+            {/* Name and position */}
             <div className="text-center space-y-2">
               <h2 className="text-2xl font-semibold text-foreground tracking-tight">
                 Christian Mischler
               </h2>
               <p className="text-sm font-medium text-muted-foreground uppercase tracking-wide">
-                {card.company}
+                {card.jobTitle}
               </p>
             </div>
 

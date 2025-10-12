@@ -48,7 +48,7 @@ export const businessCards: BusinessCard[] = [
     logoPlaceholder: "/guestready-logo.png",
     email: "christian@guestready.com",
     website: "https://guestready.com",
-    jobTitle: "Advisor",
+    jobTitle: "Co-Founder & Chairman",
     promo: {
       title: "GuestReady Premium",
       description: "Professional property management made simple",
