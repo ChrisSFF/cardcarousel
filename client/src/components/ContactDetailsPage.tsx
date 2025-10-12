@@ -133,6 +133,29 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
           </div>
         </div>
 
+        {/* Add to Contacts Button - Always visible at top */}
+        {!showPromo && (
+          <Button
+            onClick={handleDownloadVCard}
+            disabled={isDownloading}
+            className="w-full h-12 text-base font-semibold"
+            size="lg"
+            data-testid="button-download-vcard"
+          >
+            {isDownloading ? (
+              <>
+                <Download className="w-5 h-5 mr-2 animate-pulse" />
+                Preparing Contact...
+              </>
+            ) : (
+              <>
+                <Download className="w-5 h-5 mr-2" />
+                Add to Contacts
+              </>
+            )}
+          </Button>
+        )}
+
         {/* Flippable content area */}
         <div className="relative" style={{ perspective: "1000px", minHeight: "400px" }}>
           <motion.div
@@ -357,37 +380,13 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
           </div>
         )}
 
-        {/* Download button and Connection Note - Always visible below swipeable area */}
-        {!showPromo && (
-          <>
-            <Button
-              onClick={handleDownloadVCard}
-              disabled={isDownloading}
-              className="w-full h-12 text-base font-semibold"
-              size="lg"
-              data-testid="button-download-vcard"
-            >
-              {isDownloading ? (
-                <>
-                  <Download className="w-5 h-5 mr-2 animate-pulse" />
-                  Preparing Contact...
-                </>
-              ) : (
-                <>
-                  <Download className="w-5 h-5 mr-2" />
-                  Add to Contacts
-                </>
-              )}
-            </Button>
-
-            {connectionNote && (
-              <Card className="p-4 bg-muted/50">
-                <p className="text-sm text-muted-foreground text-center italic whitespace-pre-line">
-                  {connectionNote}
-                </p>
-              </Card>
-            )}
-          </>
+        {/* Connection Note - Always visible at bottom */}
+        {!showPromo && connectionNote && (
+          <Card className="p-4 bg-muted/50">
+            <p className="text-sm text-muted-foreground text-center italic whitespace-pre-line">
+              {connectionNote}
+            </p>
+          </Card>
         )}
       </div>
     </div>
