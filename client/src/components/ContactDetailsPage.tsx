@@ -70,22 +70,34 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
 
       const blob = await response.blob();
       const url = window.URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `${contact.firstName}_${contact.lastName}.vcf`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      window.URL.revokeObjectURL(url);
+      
+      // Detect if user is on mobile device
+      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+      
+      if (isMobile) {
+        // On mobile, open vCard directly to trigger native contacts app
+        window.location.href = url;
+      } else {
+        // On desktop, download the file
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${contact.firstName}_${contact.lastName}.vcf`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.URL.revokeObjectURL(url);
+      }
 
       toast({
-        title: "Contact saved!",
-        description: "The contact has been downloaded to your device.",
+        title: "Opening contact...",
+        description: isMobile 
+          ? "Your native contacts app should open automatically."
+          : "The contact has been downloaded to your device.",
       });
     } catch (error) {
       toast({
-        title: "Download failed",
-        description: "There was an error downloading the contact. Please try again.",
+        title: "Failed to open contact",
+        description: "There was an error. Please try again.",
         variant: "destructive",
       });
     } finally {
