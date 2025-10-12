@@ -1,0 +1,88 @@
+# Digital Business Card Application
+
+## Overview
+
+A mobile-first digital business card application that allows users to share their professional contact information through interactive, flippable cards. The application features a carousel of multiple business cards for different companies/roles, each with QR codes for easy sharing and promotional content on the reverse side. Built with React, TypeScript, and Express, the app emphasizes minimalist design principles inspired by modern digital business card platforms like Linq, Popl, and Mobilo.
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+## System Architecture
+
+### Frontend Architecture
+
+**Framework**: React 18 with TypeScript, using Vite as the build tool and development server.
+
+**UI Component System**: Shadcn/ui components built on Radix UI primitives, providing accessible and customizable UI elements. The design system uses the "new-york" style variant with Tailwind CSS for styling.
+
+**Routing**: Wouter for lightweight client-side routing with two main routes:
+- `/` - Home page with card carousel
+- `/:cardId` - Individual contact detail page
+
+**State Management**: TanStack Query (React Query) for server state management, with custom query client configuration for API requests. Local component state managed with React hooks.
+
+**Animation**: Framer Motion for card flip animations and carousel transitions, providing smooth, gesture-based interactions optimized for mobile devices.
+
+**Design System**: 
+- Mobile-first approach with touch-optimized interactions
+- Tailwind CSS with custom HSL color variables for theming
+- Support for light and dark modes
+- Custom design tokens defined in CSS variables
+- Inter font family for typography
+- Responsive breakpoint at 768px for mobile detection
+
+### Backend Architecture
+
+**Server Framework**: Express.js running on Node.js with TypeScript.
+
+**API Structure**: RESTful API with a single endpoint:
+- `POST /api/vcard` - Generates and downloads vCard files from contact information
+
+**Development Setup**: Custom Vite middleware integration for development mode, serving the React application through Express in production.
+
+**Error Handling**: Centralized error handling middleware that catches and formats errors with appropriate HTTP status codes.
+
+**Data Storage**: Currently using in-memory storage (`MemStorage` class) for user data. The architecture supports easy swapping to database-backed storage through the `IStorage` interface pattern.
+
+### Data Architecture
+
+**Schema Validation**: Zod schemas for runtime type validation:
+- `businessCardSchema` - Card data including company, logo, contact info, and optional promotional content
+- `contactInfoSchema` - Personal contact information
+- `vCardRequestSchema` - vCard generation requests
+
+**Type Safety**: TypeScript types generated from Zod schemas ensure type consistency across client and server.
+
+**Data Flow**: Static data defined in `client/src/data/cards.ts` containing sample business cards and contact information. In production, this would be replaced with API-fetched data.
+
+### External Dependencies
+
+**UI Framework Dependencies**:
+- Radix UI - Comprehensive set of unstyled, accessible UI primitives (@radix-ui/react-*)
+- Tailwind CSS - Utility-first CSS framework for styling
+- class-variance-authority - Type-safe variant styling
+- Framer Motion - Animation library for card interactions
+- qrcode.react - QR code generation for sharing functionality
+
+**Development Tools**:
+- Vite - Fast development server and build tool
+- TypeScript - Static type checking
+- PostCSS with Autoprefixer - CSS processing
+
+**Database Setup** (Configured but not actively used):
+- Drizzle ORM - Type-safe SQL query builder
+- @neondatabase/serverless - Serverless Postgres driver for Neon
+- Connection configured through `DATABASE_URL` environment variable
+- Migration system ready via drizzle-kit
+
+**Backend Dependencies**:
+- Express.js - Web application framework
+- date-fns - Date utility library for vCard timestamp formatting
+- connect-pg-simple - PostgreSQL session store (configured for future use)
+
+**Build and Deployment**:
+- esbuild - Fast JavaScript bundler for server code
+- tsx - TypeScript execution engine for development
+
+**Design Philosophy**: The application follows a "reference-based minimalist approach" emphasizing professional elegance, instant clarity, and touch-optimized interactions. Every UI element serves a functional purpose with no decorative clutter, suitable for high-stakes networking environments.
