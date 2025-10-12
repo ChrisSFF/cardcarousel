@@ -64,11 +64,6 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
         const vCardText = await response.text();
         const dataUri = `data:text/vcard;charset=utf-8,${encodeURIComponent(vCardText)}`;
         window.location.href = dataUri;
-        
-        toast({
-          title: "Opening Contacts...",
-          description: "The native contacts app should open automatically.",
-        });
       } else {
         // For other devices: Download the file
         const blob = await response.blob();
