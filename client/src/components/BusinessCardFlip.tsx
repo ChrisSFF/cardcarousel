@@ -53,12 +53,14 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
             </div>
 
             {/* QR Code */}
-            <div className="bg-white p-5 rounded-lg shadow-md" data-testid={`qr-code-${card.id}`}>
+            <div className="p-5 rounded-lg shadow-md" style={{ backgroundColor: '#FFFFFF' }} data-testid={`qr-code-${card.id}`}>
               <QRCodeSVG
                 value={cardUrl}
                 size={200}
                 level="H"
                 includeMargin={false}
+                bgColor="#FFFFFF"
+                fgColor="#000000"
               />
             </div>
 
