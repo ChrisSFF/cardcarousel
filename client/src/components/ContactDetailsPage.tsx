@@ -1,10 +1,12 @@
-import { Mail, Phone, Linkedin, Globe, Download, MessageCircle } from "lucide-react";
+import { Mail, Phone, Linkedin, Globe, Download, MessageCircle, ChevronRight } from "lucide-react";
 import { ContactInfo, BusinessCard } from "@shared/schema";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useState, useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { getLocationInfo, formatConnectionNote } from "@/utils/geolocation";
+import { motion, AnimatePresence, PanInfo } from "framer-motion";
+import { QRCodeSVG } from "qrcode.react";
 
 interface ContactDetailsPageProps {
   card: BusinessCard;
@@ -14,6 +16,7 @@ interface ContactDetailsPageProps {
 export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
   const [isDownloading, setIsDownloading] = useState(false);
   const [connectionNote, setConnectionNote] = useState<string>("");
+  const [showPromo, setShowPromo] = useState(false);
   const { toast } = useToast();
 
   // Generate connection note on component mount
@@ -23,6 +26,24 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
       setConnectionNote(note);
     });
   }, []);
+
+  // Swipe handling
+  const swipeConfidenceThreshold = 10000;
+  const swipePower = (offset: number, velocity: number) => {
+    return Math.abs(offset) * velocity;
+  };
+
+  const handleDragEnd = (e: any, { offset, velocity }: PanInfo) => {
+    const swipe = swipePower(offset.x, velocity.x);
+
+    if (card.promo) {
+      if (swipe < -swipeConfidenceThreshold && !showPromo) {
+        setShowPromo(true);
+      } else if (swipe > swipeConfidenceThreshold && showPromo) {
+        setShowPromo(false);
+      }
+    }
+  };
 
   const handleDownloadVCard = async () => {
     setIsDownloading(true);
@@ -72,7 +93,7 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4">
       <div className="w-full max-w-md space-y-6">
-        {/* Header with profile */}
+        {/* Header with profile - Always visible */}
         <div className="text-center space-y-4">
           <div className="flex justify-center">
             {contact.photoUrl ? (
@@ -98,8 +119,24 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
           </div>
         </div>
 
-        {/* Contact information card */}
-        <Card className="p-6 space-y-4">
+        {/* Swipeable content area */}
+        <div className="relative" style={{ minHeight: "400px" }}>
+          <AnimatePresence mode="wait" initial={false}>
+            {!showPromo ? (
+              <motion.div
+                key="contact"
+                initial={{ x: 0 }}
+                animate={{ x: 0 }}
+                exit={{ x: -400, opacity: 0 }}
+                transition={{ duration: 0.3 }}
+                drag={card.promo ? "x" : false}
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={1}
+                onDragEnd={handleDragEnd}
+                className="w-full"
+              >
+                {/* Contact information card */}
+                <Card className="p-6 space-y-4">
           {/* Email */}
           <a
             href={`mailto:${card.email}`}
@@ -206,37 +243,128 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
               </p>
             </div>
           </a>
-        </Card>
+                </Card>
 
-        {/* Download button */}
-        <Button
-          onClick={handleDownloadVCard}
-          disabled={isDownloading}
-          className="w-full h-12 text-base font-semibold"
-          size="lg"
-          data-testid="button-download-vcard"
-        >
-          {isDownloading ? (
-            <>
-              <Download className="w-5 h-5 mr-2 animate-pulse" />
-              Preparing Contact...
-            </>
-          ) : (
-            <>
-              <Download className="w-5 h-5 mr-2" />
-              Add to Contacts
-            </>
-          )}
-        </Button>
+                {/* Swipe hint - only show if there's a promo */}
+                {card.promo && (
+                  <div className="flex items-center justify-center gap-2 mt-4 text-muted-foreground">
+                    <p className="text-xs">Swipe left for exclusive offer</p>
+                    <ChevronRight className="w-4 h-4 animate-pulse" />
+                  </div>
+                )}
 
-        {/* Connection Note */}
-        {connectionNote && (
-          <Card className="p-4 bg-muted/50">
-            <p className="text-sm text-muted-foreground text-center italic">
-              {connectionNote}
-            </p>
-          </Card>
-        )}
+                {/* Download button */}
+                <Button
+                  onClick={handleDownloadVCard}
+                  disabled={isDownloading}
+                  className="w-full h-12 text-base font-semibold mt-6"
+                  size="lg"
+                  data-testid="button-download-vcard"
+                >
+                  {isDownloading ? (
+                    <>
+                      <Download className="w-5 h-5 mr-2 animate-pulse" />
+                      Preparing Contact...
+                    </>
+                  ) : (
+                    <>
+                      <Download className="w-5 h-5 mr-2" />
+                      Add to Contacts
+                    </>
+                  )}
+                </Button>
+
+                {/* Connection Note */}
+                {connectionNote && (
+                  <Card className="p-4 bg-muted/50 mt-6">
+                    <p className="text-sm text-muted-foreground text-center italic whitespace-pre-line">
+                      {connectionNote}
+                    </p>
+                  </Card>
+                )}
+              </motion.div>
+            ) : (
+              <motion.div
+                key="promo"
+                initial={{ x: 400, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                exit={{ x: 400, opacity: 0 }}
+                transition={{ duration: 0.3 }}
+                drag="x"
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={1}
+                onDragEnd={handleDragEnd}
+                className="w-full"
+              >
+                {/* Promo card */}
+                {card.promo && (
+                  <div
+                    className="rounded-2xl shadow-xl p-8"
+                    style={{
+                      background: card.id === 'sff' 
+                        ? "linear-gradient(135deg, #E63946 0%, #C1121F 100%)"
+                        : card.id === 'deskimo'
+                        ? "linear-gradient(135deg, #1E6FD9 0%, #1557B0 100%)"
+                        : card.id === 'rentalready'
+                        ? "linear-gradient(135deg, #3D4F6D 0%, #2C3A52 100%)"
+                        : "linear-gradient(135deg, #8B3A4A 0%, #6B2A3A 100%)",
+                    }}
+                  >
+                    <div className="flex flex-col items-center justify-center space-y-6 text-white">
+                      {/* Promo title */}
+                      <div className="text-center space-y-2">
+                        <h3 className="text-2xl font-bold tracking-tight">
+                          {card.promo.title}
+                        </h3>
+                        <p className="text-sm opacity-95">
+                          {card.promo.description}
+                        </p>
+                      </div>
+
+                      {/* Promo QR Code */}
+                      <div className="bg-white p-5 rounded-lg shadow-lg">
+                        <QRCodeSVG
+                          value={card.promo.qrCodeUrl}
+                          size={180}
+                          level="H"
+                          includeMargin={false}
+                        />
+                      </div>
+
+                      {/* Voucher code or additional text */}
+                      {card.promo.voucherCode && (
+                        <div className="text-center space-y-2 mt-4">
+                          {card.id === 'sff' || card.id === 'rentalready' ? (
+                            <p className="text-sm opacity-95 max-w-xs mx-auto leading-relaxed whitespace-pre-line">
+                              {card.promo.voucherCode}
+                            </p>
+                          ) : (
+                            <>
+                              <p className="text-xs uppercase tracking-wider opacity-90">
+                                {card.id === 'guestready' ? "15% off your next stay, use code" : "Voucher Code"}
+                              </p>
+                              <div className="bg-white/20 backdrop-blur-sm px-6 py-3 rounded-lg border border-white/30">
+                                <code className="text-2xl font-mono font-bold tracking-wider">
+                                  {card.promo.voucherCode}
+                                </code>
+                              </div>
+                            </>
+                          )}
+                        </div>
+                      )}
+
+                      {/* Swipe hint */}
+                      <div className="flex items-center justify-center gap-2 mt-4">
+                        <ChevronRight className="w-4 h-4 rotate-180 animate-pulse" />
+                        <p className="text-xs opacity-90">Swipe right for contact details</p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
       </div>
     </div>
   );
