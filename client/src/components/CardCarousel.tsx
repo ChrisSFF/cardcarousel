@@ -17,7 +17,7 @@ export function CardCarousel({ cards }: CardCarouselProps) {
   const allImageUrls = [...logoUrls, '/profile.jpg'];
   const imagesLoaded = useImagePreloader(allImageUrls);
 
-  const swipeConfidenceThreshold = 10000;
+  const swipeConfidenceThreshold = 3000; // Lowered for easier swiping
   const swipePower = (offset: number, velocity: number) => {
     return Math.abs(offset) * velocity;
   };
@@ -33,9 +33,10 @@ export function CardCarousel({ cards }: CardCarouselProps) {
   const handleDragEnd = (e: any, { offset, velocity }: PanInfo) => {
     const swipe = swipePower(offset.x, velocity.x);
 
-    if (swipe < -swipeConfidenceThreshold) {
+    // Also check for simple offset threshold for slow swipes
+    if (swipe < -swipeConfidenceThreshold || offset.x < -50) {
       paginate(1);
-    } else if (swipe > swipeConfidenceThreshold) {
+    } else if (swipe > swipeConfidenceThreshold || offset.x > 50) {
       paginate(-1);
     }
   };
@@ -75,7 +76,7 @@ export function CardCarousel({ cards }: CardCarouselProps) {
             }}
             drag="x"
             dragConstraints={{ left: 0, right: 0 }}
-            dragElastic={1}
+            dragElastic={0.2}
             onDragEnd={handleDragEnd}
             className="absolute inset-0"
           >
