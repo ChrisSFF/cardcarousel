@@ -41,8 +41,8 @@ export function CardStack({ cards: initialCards }: CardStackProps) {
     }
   };
 
-  // Maximum number of cards to show in the stack preview
-  const MAX_VISIBLE_CARDS = 3;
+  // Only render 2 cards: current and next (no cards behind to bleed through)
+  const MAX_VISIBLE_CARDS = 2;
   const visibleCards = cards.slice(0, MAX_VISIBLE_CARDS);
 
   return (
@@ -52,8 +52,8 @@ export function CardStack({ cards: initialCards }: CardStackProps) {
         {visibleCards.map((card, index) => {
           const isTopCard = index === 0;
           const offset = index * 8; // Vertical offset for stacking effect
-          const scale = 1 - index * 0.05; // Scale down cards behind
-          const opacity = isTopCard ? 1 : 0; // Only show top card, hide others completely
+          const scale = 1 - index * 0.05; // Scale down next card slightly
+          const opacity = 1; // Both cards fully visible
 
           return (
             <motion.div
