@@ -84,9 +84,10 @@ function generateVCard(contact: any, card: any, connectionNote?: string): string
     lines.push(`TEL;TYPE=CELL:${contact.phone}`);
   }
 
-  // WhatsApp
+  // WhatsApp - iOS-compatible format with custom label
   if (contact.whatsapp) {
-    lines.push(`TEL;TYPE=WHATSAPP:${contact.whatsapp}`);
+    lines.push(`item1.TEL:${contact.whatsapp}`);
+    lines.push(`item1.X-ABLabel:WhatsApp`);
   }
 
   // Website - company website
@@ -99,12 +100,13 @@ function generateVCard(contact: any, card: any, connectionNote?: string): string
     lines.push(`URL:${contact.website}`);
   }
 
-  // LinkedIn
+  // LinkedIn - iOS-compatible format with custom label
   if (contact.linkedin) {
-    lines.push(`URL;TYPE=LINKEDIN:${contact.linkedin}`);
+    lines.push(`item2.URL:${contact.linkedin}`);
+    lines.push(`item2.X-ABLabel:LinkedIn`);
   }
 
-  // Profile photo - use URI if available
+  // Profile photo - use URI with proper iOS format
   if (contact.photoUrl) {
     // Convert relative URL to absolute if needed
     let photoUrl = contact.photoUrl;
@@ -115,7 +117,7 @@ function generateVCard(contact: any, card: any, connectionNote?: string): string
         : "http://localhost:5000";
       photoUrl = `${domain}${photoUrl.startsWith("/") ? "" : "/"}${photoUrl}`;
     }
-    lines.push(`PHOTO;VALUE=URI:${photoUrl}`);
+    lines.push(`PHOTO;TYPE=JPEG;VALUE=URL:${photoUrl}`);
   }
 
   // Note - use connection note if provided, otherwise use contact note
