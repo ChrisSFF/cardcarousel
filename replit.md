@@ -2,7 +2,7 @@
 
 ## Overview
 
-A mobile-first digital business card application that allows users to share their professional contact information through interactive, flippable cards. The application features a carousel of multiple business cards for different companies/roles, each with QR codes for easy sharing and promotional content on the reverse side. Built with React, TypeScript, and Express, the app emphasizes minimalist design principles inspired by modern digital business card platforms like Linq, Popl, and Mobilo.
+A mobile-first digital business card application that allows users to share their professional contact information through interactive, flippable cards. The application features an infinite stack of swipeable business cards for different companies/roles, each with QR codes for easy sharing and promotional content on the reverse side. Built with React, TypeScript, and Express, the app emphasizes minimalist design principles inspired by modern digital business card platforms like Linq, Popl, and Mobilo.
 
 ## User Preferences
 
@@ -17,12 +17,12 @@ Preferred communication style: Simple, everyday language.
 **UI Component System**: Shadcn/ui components built on Radix UI primitives, providing accessible and customizable UI elements. The design system uses the "new-york" style variant with Tailwind CSS for styling.
 
 **Routing**: Wouter for lightweight client-side routing with two main routes:
-- `/` - Home page with card carousel
+- `/` - Home page with infinite card stack
 - `/:cardId` - Individual contact detail page
 
 **State Management**: TanStack Query (React Query) for server state management, with custom query client configuration for API requests. Local component state managed with React hooks.
 
-**Animation**: Framer Motion for card flip animations and carousel transitions, providing smooth, gesture-based interactions optimized for mobile devices.
+**Animation**: Framer Motion for card flip animations and swipe-to-dismiss transitions in the infinite card stack, providing smooth, gesture-based interactions optimized for mobile devices.
 
 **Design System**: 
 - Mobile-first approach with touch-optimized interactions
@@ -117,5 +117,5 @@ Preferred communication style: Simple, everyday language.
 **Search Engine Protection**: The application implements comprehensive protection against indexing to prevent sensitive contact information from being publicly discoverable:
 - **Meta Tags**: HTML head includes `noindex`, `nofollow`, `noarchive`, and `nosnippet` directives for all major search engines (Google, Bing, DuckDuckGo, Yahoo)
 - **Robots.txt**: Blocks all web crawlers including AI/LLM-specific bots (GPTBot, CCBot, Claude-Web, Google-Extended, anthropic-ai, cohere-ai, PerplexityBot, Bytespider, etc.)
-- **Scope**: Protection applies to both the card carousel (QR code) pages and all contact details pages
+- **Scope**: Protection applies to both the card stack (QR code) page and all contact details pages
 - **Purpose**: Prevents organic exposure of personal contact information through search engines and AI training data collection
