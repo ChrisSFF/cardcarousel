@@ -10,7 +10,8 @@ interface BusinessCardFlipProps {
 
 export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
   const [isFlipped, setIsFlipped] = useState(false);
-  const cardUrl = `${window.location.origin}/${card.id}`;
+  // Add timestamp to URL so connection time is fixed when QR code is scanned
+  const cardUrl = `${window.location.origin}/${card.id}?t=${Date.now()}`;
 
   const handleTap = () => {
     if (isActive && card.promo) {

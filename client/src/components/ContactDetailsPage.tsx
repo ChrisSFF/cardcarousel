@@ -21,7 +21,11 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
 
   // Generate connection note on component mount
   useEffect(() => {
-    getLocationInfo().then(locationInfo => {
+    // Get timestamp from URL parameter
+    const params = new URLSearchParams(window.location.search);
+    const timestampParam = params.get('t');
+    
+    getLocationInfo(timestampParam).then(locationInfo => {
       const note = formatConnectionNote(locationInfo);
       setConnectionNote(note);
     });

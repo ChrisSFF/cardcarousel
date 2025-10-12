@@ -4,8 +4,11 @@ export interface LocationInfo {
   timestamp: Date;
 }
 
-export async function getLocationInfo(): Promise<LocationInfo> {
+export async function getLocationInfo(timestampParam?: string | null): Promise<LocationInfo> {
   try {
+    // Use timestamp from URL parameter if available, otherwise use current time
+    const timestamp = timestampParam ? new Date(parseInt(timestampParam)) : new Date();
+    
     // Try to get location from IP geolocation API
     const response = await fetch('https://ipapi.co/json/');
     const data = await response.json();
@@ -13,15 +16,16 @@ export async function getLocationInfo(): Promise<LocationInfo> {
     return {
       city: data.city || 'Unknown',
       country: data.country_name || 'Unknown',
-      timestamp: new Date(),
+      timestamp,
     };
   } catch (error) {
     console.error('Error getting location:', error);
     // Return default values if geolocation fails
+    const timestamp = timestampParam ? new Date(parseInt(timestampParam)) : new Date();
     return {
       city: 'Unknown',
       country: 'Unknown',
-      timestamp: new Date(),
+      timestamp,
     };
   }
 }
