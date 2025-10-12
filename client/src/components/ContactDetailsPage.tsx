@@ -252,7 +252,9 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
                 {/* Swipe hint - only show if there's a promo */}
                 {card.promo && (
                   <div className="flex items-center justify-center gap-2 mt-4 text-muted-foreground">
-                    <p className="text-xs">Swipe left for exclusive offer</p>
+                    <p className="text-xs">
+                      {card.id === 'sff' ? 'For more info on SFF, swipe left' : 'Swipe left for exclusive offer'}
+                    </p>
                     <ChevronRight className="w-4 h-4 animate-pulse" />
                   </div>
                 )}
