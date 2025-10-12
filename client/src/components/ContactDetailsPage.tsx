@@ -156,8 +156,8 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
             </div>
           </a>
 
-          {/* Phone */}
-          {contact.phone && (
+          {/* Phone - hide for Deskimo */}
+          {contact.phone && card.id !== 'deskimo' && (
             <a
               href={`tel:${contact.phone}`}
               className="flex items-center gap-4 p-3 rounded-lg hover-elevate active-elevate-2 transition-all group"
