@@ -3,6 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { contactInfoSchema, businessCardSchema } from "@shared/schema";
 import { z } from "zod";
+import axios from "axios";
 
 // Request schema for vCard generation
 const vCardGenerationSchema = z.object({
@@ -27,8 +28,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const { contact, card, connectionNote } = validation.data;
 
-      // Generate vCard content
-      const vCardContent = generateVCard(contact, card, connectionNote);
+      // Generate vCard content (now async to fetch photo)
+      const vCardContent = await generateVCard(contact, card, connectionNote);
 
       // Set headers for vCard download
       res.setHeader("Content-Type", "text/vcard; charset=utf-8");
@@ -50,7 +51,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 }
 
 // Generate vCard (VCF) content
-function generateVCard(contact: any, card: any, connectionNote?: string): string {
+async function generateVCard(contact: any, card: any, connectionNote?: string): Promise<string> {
   const lines: string[] = [];
 
   // vCard 3.0 format
@@ -105,25 +106,56 @@ function generateVCard(contact: any, card: any, connectionNote?: string): string
     lines.push(`X-SOCIALPROFILE;TYPE=linkedin:${contact.linkedin}`);
   }
 
-  // Profile photo - use URI with proper iOS format
+  // Profile photo - iOS requires base64-encoded JPEG embedded in vCard
   if (contact.photoUrl) {
-    // Convert relative URL to absolute if needed
-    let photoUrl = contact.photoUrl;
-    if (!photoUrl.startsWith("http")) {
-      // Build absolute URL from environment or use localhost for development
-      const domain = process.env.REPLIT_DOMAINS 
-        ? `https://${process.env.REPLIT_DOMAINS.split(",")[0]}`
-        : "http://localhost:5000";
-      photoUrl = `${domain}${photoUrl.startsWith("/") ? "" : "/"}${photoUrl}`;
+    try {
+      // Convert relative URL to absolute if needed
+      let photoUrl = contact.photoUrl;
+      if (!photoUrl.startsWith("http")) {
+        // Build absolute URL from environment or use localhost for development
+        const domain = process.env.REPLIT_DOMAINS 
+          ? `https://${process.env.REPLIT_DOMAINS.split(",")[0]}`
+          : "http://localhost:5000";
+        photoUrl = `${domain}${photoUrl.startsWith("/") ? "" : "/"}${photoUrl}`;
+      }
+
+      // Fetch the image
+      const response = await axios.get(photoUrl, { 
+        responseType: 'arraybuffer',
+        timeout: 5000 
+      });
+      
+      // Convert to base64
+      const base64Image = Buffer.from(response.data, 'binary').toString('base64');
+      
+      // Apply line folding: vCard 3.0 requires lines ≤ 75 characters
+      // First line: "PHOTO;ENCODING=b;TYPE=JPEG:" + first chunk of base64
+      const photoPrefix = "PHOTO;ENCODING=b;TYPE=JPEG:";
+      const firstLineLength = 75 - photoPrefix.length; // ~50 chars
+      const firstLine = photoPrefix + base64Image.substring(0, firstLineLength);
+      lines.push(firstLine);
+      
+      // Remaining lines: continuation lines with leading space, max 74 chars each
+      let remaining = base64Image.substring(firstLineLength);
+      while (remaining.length > 0) {
+        lines.push(" " + remaining.substring(0, 74));
+        remaining = remaining.substring(74);
+      }
+    } catch (error) {
+      console.error("Failed to fetch/encode photo:", error);
+      // Continue without photo if fetch fails
     }
-    lines.push(`PHOTO;TYPE=JPEG;VALUE=URL:${photoUrl}`);
   }
 
   // Note - use connection note if provided, otherwise use contact note
+  // iOS may not always display notes, but we include them properly formatted
   if (connectionNote) {
-    lines.push(`NOTE:${connectionNote}`);
+    // Escape special characters and apply line folding if needed
+    const escapedNote = connectionNote.replace(/\\/g, '\\\\').replace(/\n/g, '\\n');
+    lines.push(`NOTE:${escapedNote}`);
   } else if (contact.note) {
-    lines.push(`NOTE:${contact.note}`);
+    const escapedNote = contact.note.replace(/\\/g, '\\\\').replace(/\n/g, '\\n');
+    lines.push(`NOTE:${escapedNote}`);
   }
 
   // Add a unique identifier

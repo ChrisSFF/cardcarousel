@@ -80,12 +80,37 @@ Preferred communication style: Simple, everyday language.
 - Express.js - Web application framework
 - date-fns - Date utility library for vCard timestamp formatting
 - connect-pg-simple - PostgreSQL session store (configured for future use)
+- axios - HTTP client for fetching profile photos to embed in vCards
 
 **Build and Deployment**:
 - esbuild - Fast JavaScript bundler for server code
 - tsx - TypeScript execution engine for development
 
 **Design Philosophy**: The application follows a "reference-based minimalist approach" emphasizing professional elegance, instant clarity, and touch-optimized interactions. Every UI element serves a functional purpose with no decorative clutter, suitable for high-stakes networking environments.
+
+### iOS Native Contacts Integration
+
+**vCard Format**: The application generates iOS-compatible vCard 3.0 files with the following optimizations:
+
+- **Profile Photos**: Base64-encoded JPEG images embedded directly in vCard using `PHOTO;ENCODING=b;TYPE=JPEG:` format
+  - Photos are fetched from URLs, converted to base64, and embedded with proper line folding (75 characters max per line)
+  - Continuation lines use leading space character as required by vCard 3.0 spec
+  - URL-based photos (`PHOTO;VALUE=URL:`) are NOT used as iOS ignores them completely
+  
+- **Contact Fields**: Properly formatted for iOS Contacts app
+  - Company: `ORG:` field maps to Company field in iOS
+  - Website: `URL;TYPE=WORK:` maps to URL field
+  - LinkedIn: `X-SOCIALPROFILE;TYPE=linkedin:` appears in Social Profiles section
+  - WhatsApp: Custom label format `item1.TEL` + `item1.X-ABLabel:WhatsApp`
+  
+- **Connection Notes**: Timestamp and location information included in `NOTE:` field with proper escaping of special characters
+  - Format: "Connected on [date/time] in [location]"
+  - Special characters are escaped (`\\` for backslash, `\\n` for newline)
+  - iOS may not always display notes due to privacy restrictions, but they are properly formatted
+
+- **Device Detection**: 
+  - iOS devices: Uses data URI (`data:text/vcard;charset=utf-8,...`) to open native Contacts app
+  - Other devices: Downloads `.vcf` file for manual import
 
 ### Privacy & Security
 
