@@ -122,9 +122,9 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
           </div>
         </div>
 
-        {/* Swipeable content area - fixed height container */}
-        <div className="relative overflow-hidden" style={{ minHeight: "420px" }}>
-          <AnimatePresence initial={false}>
+        {/* Swipeable content area */}
+        <div className="relative">
+          <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={showPromo ? "promo" : "contact"}
               initial={{ x: showPromo ? 400 : -400, opacity: 0 }}
@@ -135,16 +135,16 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
               dragConstraints={{ left: 0, right: 0 }}
               dragElastic={1}
               onDragEnd={handleDragEnd}
-              className="w-full absolute top-0 left-0 right-0"
+              className="w-full"
             >
               {!showPromo ? (
-                <div className="space-y-4">
+                <div>
                   {/* Contact information card */}
-                  <Card className="p-6 space-y-4">
+                  <Card className="p-6 space-y-3">
                     {/* Email */}
                     <a
                       href={`mailto:${card.email}`}
-                      className="flex items-center gap-4 p-3 rounded-lg hover-elevate active-elevate-2 transition-all group"
+                      className="flex items-center gap-4 p-2.5 rounded-lg hover-elevate active-elevate-2 transition-all group"
                       data-testid="link-email"
                     >
                       <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
@@ -164,7 +164,7 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
                     {contact.phone && card.id !== 'deskimo' && (
                       <a
                         href={`tel:${contact.phone}`}
-                        className="flex items-center gap-4 p-3 rounded-lg hover-elevate active-elevate-2 transition-all group"
+                        className="flex items-center gap-4 p-2.5 rounded-lg hover-elevate active-elevate-2 transition-all group"
                         data-testid="link-phone"
                       >
                         <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
@@ -187,7 +187,7 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
                         href="https://wa.me/971558204566"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-4 p-3 rounded-lg hover-elevate active-elevate-2 transition-all group"
+                        className="flex items-center gap-4 p-2.5 rounded-lg hover-elevate active-elevate-2 transition-all group"
                         data-testid="link-whatsapp"
                       >
                         <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
@@ -210,7 +210,7 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
                         href={contact.linkedin}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-4 p-3 rounded-lg hover-elevate active-elevate-2 transition-all group"
+                        className="flex items-center gap-4 p-2.5 rounded-lg hover-elevate active-elevate-2 transition-all group"
                         data-testid="link-linkedin"
                       >
                         <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
@@ -232,7 +232,7 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
                       href={card.website}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-4 p-3 rounded-lg hover-elevate active-elevate-2 transition-all group"
+                      className="flex items-center gap-4 p-2.5 rounded-lg hover-elevate active-elevate-2 transition-all group"
                       data-testid="link-website"
                     >
                       <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
@@ -250,11 +250,11 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
                   </Card>
                 </div>
               ) : (
-                <div className="space-y-4">
-                  {/* Promo card - same height as contact card */}
+                <div>
+                  {/* Promo card */}
                   {card.promo && (
                     <Card 
-                      className="p-8 flex flex-col items-center justify-center"
+                      className="p-8 py-12 flex flex-col items-center justify-center"
                       style={{
                         background: card.id === 'sff' 
                           ? "linear-gradient(135deg, #E63946 0%, #C1121F 100%)"
@@ -262,8 +262,7 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
                           ? "linear-gradient(135deg, #1E6FD9 0%, #1557B0 100%)"
                           : card.id === 'rentalready'
                           ? "linear-gradient(135deg, #3D4F6D 0%, #2C3A52 100%)"
-                          : "linear-gradient(135deg, #8B3A4A 0%, #6B2A3A 100%)",
-                        minHeight: "420px"
+                          : "linear-gradient(135deg, #8B3A4A 0%, #6B2A3A 100%)"
                       }}
                     >
                       <div className="flex flex-col items-center justify-center space-y-6 text-white w-full">
