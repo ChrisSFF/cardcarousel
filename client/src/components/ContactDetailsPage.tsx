@@ -1,4 +1,4 @@
-import { Mail, Phone, Linkedin, Globe, Download, MessageCircle, ChevronRight } from "lucide-react";
+import { Mail, Phone, Linkedin, Globe, Download, MessageCircle, ChevronRight, ExternalLink } from "lucide-react";
 import { ContactInfo, BusinessCard } from "@shared/schema";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -6,7 +6,6 @@ import { useState, useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { getLocationInfo, formatConnectionNote } from "@/utils/geolocation";
 import { motion, AnimatePresence, PanInfo } from "framer-motion";
-import { QRCodeSVG } from "qrcode.react";
 
 interface ContactDetailsPageProps {
   card: BusinessCard;
@@ -331,15 +330,23 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
                         </p>
                       </div>
 
-                      {/* Promo QR Code */}
-                      <div className="bg-white p-5 rounded-lg shadow-lg">
-                        <QRCodeSVG
-                          value={card.promo.qrCodeUrl}
-                          size={180}
-                          level="H"
-                          includeMargin={false}
-                        />
-                      </div>
+                      {/* Promo Link Button */}
+                      <a
+                        href={card.promo.qrCodeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full"
+                        data-testid="link-promo"
+                      >
+                        <Button
+                          variant="secondary"
+                          className="w-full bg-white text-foreground hover:bg-white/90 h-12 text-base font-semibold"
+                          size="lg"
+                        >
+                          Visit Website
+                          <ExternalLink className="w-5 h-5 ml-2" />
+                        </Button>
+                      </a>
 
                       {/* Voucher code or additional text */}
                       {card.promo.voucherCode && (
