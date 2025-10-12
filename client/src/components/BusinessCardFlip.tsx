@@ -128,7 +128,7 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
                   ) : (
                     <>
                       <p className="text-xs uppercase tracking-wider opacity-90">
-                        Voucher Code
+                        {card.id === 'guestready' ? "15% off your next stay, use code" : "Voucher Code"}
                       </p>
                       <div className="bg-white/20 backdrop-blur-sm px-6 py-3 rounded-lg border border-white/30">
                         <code className="text-2xl font-mono font-bold tracking-wider">

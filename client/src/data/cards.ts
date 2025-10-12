@@ -50,10 +50,10 @@ export const businessCards: BusinessCard[] = [
     website: "https://guestready.com",
     jobTitle: "Co-Founder & Chairman",
     promo: {
-      title: "GuestReady Premium",
-      description: "Professional property management made simple",
-      qrCodeUrl: "https://guestready.com/get-started",
-      voucherCode: "PREMIUM100",
+      title: "GuestReady",
+      description: "Europe's leading urban short-term rental management company.",
+      qrCodeUrl: "https://book.guestready.com",
+      voucherCode: "FRIENDOFCHRIS",
     },
   },
 ];
