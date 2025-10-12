@@ -43,7 +43,7 @@ export function CardCarousel({ cards }: CardCarouselProps) {
 
   const variants = {
     enter: (direction: number) => ({
-      x: direction > 0 ? 1000 : -1000,
+      x: direction > 0 ? 400 : -400,
       opacity: 0,
     }),
     center: {
@@ -53,7 +53,7 @@ export function CardCarousel({ cards }: CardCarouselProps) {
     },
     exit: (direction: number) => ({
       zIndex: 0,
-      x: direction < 0 ? 1000 : -1000,
+      x: direction < 0 ? 400 : -400,
       opacity: 0,
     }),
   };
@@ -71,8 +71,8 @@ export function CardCarousel({ cards }: CardCarouselProps) {
             animate="center"
             exit="exit"
             transition={{
-              x: { type: "spring", stiffness: 300, damping: 30 },
-              opacity: { duration: 0.2 },
+              x: { type: "spring", stiffness: 400, damping: 35 },
+              opacity: { duration: 0.15 },
             }}
             drag="x"
             dragConstraints={{ left: 0, right: 0 }}
