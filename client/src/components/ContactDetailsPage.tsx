@@ -143,14 +143,14 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
           {/* WhatsApp */}
           {contact.whatsapp && (
             <a
-              href={`https://wa.me/${contact.whatsapp.replace(/[^0-9]/g, '')}`}
+              href="https://wa.me/971558204566"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-4 p-3 rounded-lg hover-elevate active-elevate-2 transition-all group"
               data-testid="link-whatsapp"
             >
               <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                <MessageCircle className="w-5 h-5 text-primary" />
+                <img src="/whatsapp-icon.png" alt="WhatsApp" className="w-5 h-5" />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
