@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { BusinessCard } from "@shared/schema";
 import { BusinessCardFlip } from "./BusinessCardFlip";
 import { motion, AnimatePresence, PanInfo } from "framer-motion";
+import { useImagePreloader } from "@/hooks/useImagePreloader";
 
 interface CardCarouselProps {
   cards: BusinessCard[];
@@ -10,6 +11,11 @@ interface CardCarouselProps {
 export function CardCarousel({ cards }: CardCarouselProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [direction, setDirection] = useState(0);
+  
+  // Preload all card logos and profile image
+  const logoUrls = cards.map(card => card.logoPlaceholder).filter(url => url.startsWith('/'));
+  const allImageUrls = [...logoUrls, '/profile.svg'];
+  const imagesLoaded = useImagePreloader(allImageUrls);
 
   const swipeConfidenceThreshold = 10000;
   const swipePower = (offset: number, velocity: number) => {
