@@ -47,7 +47,7 @@ export function CardStack({ cards: initialCards }: CardStackProps) {
 
   return (
     <div className="relative w-full" data-testid="card-stack">
-      <div className="relative h-[600px] w-full">
+      <div className="relative h-[600px] w-full bg-background">
         {/* Render cards in reverse order so top card is rendered last (on top) */}
         {visibleCards.map((card, index) => {
           const isTopCard = index === 0;
@@ -58,7 +58,7 @@ export function CardStack({ cards: initialCards }: CardStackProps) {
           return (
             <motion.div
               key={card.id}
-              className="absolute inset-0"
+              className="absolute inset-0 bg-background"
               style={{
                 zIndex: MAX_VISIBLE_CARDS - index,
               }}
