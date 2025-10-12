@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { BusinessCard } from "@shared/schema";
 import { motion } from "framer-motion";
@@ -11,7 +11,10 @@ interface BusinessCardFlipProps {
 export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
   const [isFlipped, setIsFlipped] = useState(false);
   // Add timestamp to URL so connection time is fixed when QR code is scanned
-  const cardUrl = `${window.location.origin}/${card.id}?t=${Date.now()}`;
+  // Use useMemo to ensure the timestamp is only generated once, preventing QR code flicker
+  const cardUrl = useMemo(() => {
+    return `${window.location.origin}/${card.id}?t=${Date.now()}`;
+  }, [card.id]);
 
   const handleTap = () => {
     if (isActive && card.promo) {
