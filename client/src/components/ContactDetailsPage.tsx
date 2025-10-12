@@ -251,7 +251,11 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
 
                 {/* Swipe hint - only show if there's a promo */}
                 {card.promo && (
-                  <div className="flex items-center justify-center gap-2 mt-4 text-muted-foreground">
+                  <div 
+                    className="flex items-center justify-center gap-2 mt-4 text-muted-foreground cursor-pointer hover-elevate active-elevate-2 p-2 rounded-lg transition-all"
+                    onClick={() => setShowPromo(true)}
+                    data-testid="button-show-promo"
+                  >
                     <p className="text-xs">
                       {card.id === 'sff' ? 'For more info on SFF, swipe left' : 'Swipe left for exclusive offer'}
                     </p>
@@ -360,7 +364,11 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
                       )}
 
                       {/* Swipe hint */}
-                      <div className="flex items-center justify-center gap-2 mt-4">
+                      <div 
+                        className="flex items-center justify-center gap-2 mt-4 cursor-pointer hover:opacity-100 transition-all p-2 rounded-lg"
+                        onClick={() => setShowPromo(false)}
+                        data-testid="button-show-contact"
+                      >
                         <ChevronRight className="w-4 h-4 rotate-180 animate-pulse" />
                         <p className="text-xs opacity-90">Swipe right for contact details</p>
                       </div>
