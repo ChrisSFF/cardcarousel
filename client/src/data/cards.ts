@@ -56,4 +56,18 @@ export const businessCards: BusinessCard[] = [
       voucherCode: "FRIENDOFCHRIS",
     },
   },
+  {
+    id: "rentalready",
+    company: "RentalReady",
+    logoPlaceholder: "/rentalready-logo.png",
+    email: "christian@rentalready.com",
+    website: "https://www.rentalready.com",
+    jobTitle: "Co-Founder & Chairman",
+    promo: {
+      title: "RentalReady",
+      description: "Coming soon - stay tuned for exclusive offers",
+      qrCodeUrl: "https://www.rentalready.com",
+      voucherCode: "PLACEHOLDER",
+    },
+  },
 ];

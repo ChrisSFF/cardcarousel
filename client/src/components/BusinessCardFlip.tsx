@@ -43,7 +43,11 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
                 <img 
                   src={card.logoPlaceholder} 
                   alt={card.company}
-                  className={`w-auto object-contain ${card.id === 'swiss-founders-fund' ? 'h-16' : 'h-20'}`}
+                  className={`w-auto object-contain ${
+                    card.id === 'swiss-founders-fund' ? 'h-16' : 
+                    card.id === 'guestready' || card.id === 'rentalready' ? 'h-20' : 
+                    'h-20'
+                  }`}
                 />
               ) : (
                 <div className="text-2xl font-bold text-foreground tracking-tight">
@@ -94,6 +98,8 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
                 ? "linear-gradient(135deg, #E63946 0%, #C1121F 100%)" // Red from Swiss flag
                 : card.id === 'deskimo'
                 ? "linear-gradient(135deg, #1E6FD9 0%, #1557B0 100%)" // Blue from Deskimo logo
+                : card.id === 'rentalready'
+                ? "linear-gradient(135deg, #3D4F6D 0%, #2C3A52 100%)" // Navy blue from RentalReady logo
                 : "linear-gradient(135deg, #8B3A4A 0%, #6B2A3A 100%)", // Deep red from GuestReady logo
             }}
           >
