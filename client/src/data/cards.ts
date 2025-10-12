@@ -65,9 +65,9 @@ export const businessCards: BusinessCard[] = [
     jobTitle: "Co-Founder & Chairman",
     promo: {
       title: "RentalReady",
-      description: "Coming soon - stay tuned for exclusive offers",
+      description: "The most advanced PMS for vacation rentals.",
       qrCodeUrl: "https://www.rentalready.com",
-      voucherCode: "PLACEHOLDER",
+      voucherCode: "Try RentalReady 3 months free.\nIn a sales call refer to our conversation to redeem the promotion.",
     },
   },
 ];

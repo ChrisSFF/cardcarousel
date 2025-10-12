@@ -127,8 +127,8 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
               {/* Voucher code or additional text */}
               {card.promo.voucherCode && (
                 <div className="text-center space-y-2 mt-4">
-                  {card.id === 'swiss-founders-fund' ? (
-                    <p className="text-sm opacity-95 max-w-xs mx-auto leading-relaxed">
+                  {card.id === 'swiss-founders-fund' || card.id === 'rentalready' ? (
+                    <p className="text-sm opacity-95 max-w-xs mx-auto leading-relaxed whitespace-pre-line">
                       {card.promo.voucherCode}
                     </p>
                   ) : (
