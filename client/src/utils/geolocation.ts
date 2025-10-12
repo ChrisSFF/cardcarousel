@@ -38,5 +38,5 @@ export function formatConnectionNote(locationInfo: LocationInfo): string {
   const hours = timestamp.getHours().toString().padStart(2, '0');
   const minutes = timestamp.getMinutes().toString().padStart(2, '0');
   
-  return `Connected on ${day} ${month} ${year}, ${hours}:${minutes},\nin ${city} (${country})`;
+  return `Connected on ${day} ${month} ${year}, ${hours}:${minutes}\nin ${city} (${country})`;
 }
