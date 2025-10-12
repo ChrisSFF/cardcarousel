@@ -152,7 +152,7 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
         )}
 
         {/* Flippable content area */}
-        <div className="relative" style={{ perspective: "1000px", minHeight: "400px" }}>
+        <div className="relative" style={{ perspective: "1000px" }}>
           <motion.div
             className="relative w-full"
             style={{ transformStyle: "preserve-3d" }}
