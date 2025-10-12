@@ -22,10 +22,10 @@ export const businessCards: BusinessCard[] = [
     website: "https://swissfounders.fund",
     jobTitle: "Partner",
     promo: {
-      title: "Join Swiss Founders Fund",
-      description: "Empowering the next generation of Swiss entrepreneurs",
-      qrCodeUrl: "https://swissfounders.fund/apply",
-      voucherCode: "NETWORK2025",
+      title: "Swiss Founders Fund",
+      description: "Seed & Early Stage Investment Fund",
+      qrCodeUrl: "https://www.sff.vc",
+      voucherCode: "Provide your information through sff.vc to get a chance to present your startup.",
     },
   },
   {

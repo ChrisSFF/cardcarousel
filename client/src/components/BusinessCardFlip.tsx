@@ -118,17 +118,25 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
                 />
               </div>
 
-              {/* Voucher code */}
+              {/* Voucher code or additional text */}
               {card.promo.voucherCode && (
                 <div className="text-center space-y-2 mt-4">
-                  <p className="text-xs uppercase tracking-wider opacity-90">
-                    Voucher Code
-                  </p>
-                  <div className="bg-white/20 backdrop-blur-sm px-6 py-3 rounded-lg border border-white/30">
-                    <code className="text-2xl font-mono font-bold tracking-wider">
+                  {card.id === 'swiss-founders-fund' ? (
+                    <p className="text-sm opacity-95 max-w-xs mx-auto leading-relaxed">
                       {card.promo.voucherCode}
-                    </code>
-                  </div>
+                    </p>
+                  ) : (
+                    <>
+                      <p className="text-xs uppercase tracking-wider opacity-90">
+                        Voucher Code
+                      </p>
+                      <div className="bg-white/20 backdrop-blur-sm px-6 py-3 rounded-lg border border-white/30">
+                        <code className="text-2xl font-mono font-bold tracking-wider">
+                          {card.promo.voucherCode}
+                        </code>
+                      </div>
+                    </>
+                  )}
                 </div>
               )}
 
