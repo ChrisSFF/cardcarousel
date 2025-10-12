@@ -27,8 +27,13 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
       className="relative w-full max-w-md mx-auto px-4 py-8"
       style={{ perspective: "1000px", height: "600px" }}
     >
+      {/* Background overlay - only visible during flip to hide cards below */}
+      {isFlipped && (
+        <div className="absolute inset-0 bg-background z-0" />
+      )}
+      
       <motion.div
-        className="relative w-full h-full cursor-pointer"
+        className="relative w-full h-full cursor-pointer z-10"
         style={{ transformStyle: "preserve-3d" }}
         animate={{ rotateY: isFlipped ? 180 : 0 }}
         transition={{ duration: 0.6, ease: "easeInOut" }}
