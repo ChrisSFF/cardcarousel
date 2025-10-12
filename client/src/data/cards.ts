@@ -31,7 +31,7 @@ export const businessCards: BusinessCard[] = [
   {
     id: "deskimo",
     company: "Deskimo",
-    logoPlaceholder: "DESKIMO",
+    logoPlaceholder: "/deskimo-logo.png",
     email: "christian@deskimo.com",
     website: "https://deskimo.me",
     jobTitle: "Co-Founder",
