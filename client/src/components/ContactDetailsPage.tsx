@@ -2,7 +2,7 @@ import { Mail, Phone, Linkedin, Globe, Download, MessageCircle } from "lucide-re
 import { ContactInfo, BusinessCard } from "@shared/schema";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { getLocationInfo, formatConnectionNote } from "@/utils/geolocation";
 
@@ -13,15 +13,20 @@ interface ContactDetailsPageProps {
 
 export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
   const [isDownloading, setIsDownloading] = useState(false);
+  const [connectionNote, setConnectionNote] = useState<string>("");
   const { toast } = useToast();
+
+  // Generate connection note on component mount
+  useEffect(() => {
+    getLocationInfo().then(locationInfo => {
+      const note = formatConnectionNote(locationInfo);
+      setConnectionNote(note);
+    });
+  }, []);
 
   const handleDownloadVCard = async () => {
     setIsDownloading(true);
     try {
-      // Get location info for the connection note
-      const locationInfo = await getLocationInfo();
-      const connectionNote = formatConnectionNote(locationInfo);
-      
       const response = await fetch("/api/vcard", {
         method: "POST",
         headers: {
@@ -224,11 +229,11 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
           )}
         </Button>
 
-        {/* Note */}
-        {contact.note && (
+        {/* Connection Note */}
+        {connectionNote && (
           <Card className="p-4 bg-muted/50">
             <p className="text-sm text-muted-foreground text-center italic">
-              "{contact.note}"
+              {connectionNote}
             </p>
           </Card>
         )}
