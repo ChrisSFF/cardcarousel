@@ -111,24 +111,9 @@ export function CardStack({ cards: initialCards }: CardStackProps) {
         })}
       </div>
 
-      {/* Card indicator */}
-      <div className="flex justify-center items-center gap-2 mt-6">
-        {cards.map((card, index) => (
-          <div
-            key={card.id}
-            className={`h-2 rounded-full transition-all duration-300 ${
-              index === 0
-                ? "w-8 bg-primary"
-                : "w-2 bg-border"
-            }`}
-            data-testid={`indicator-${index}`}
-          />
-        ))}
-      </div>
-
       {/* Swipe hint */}
-      <p className="text-center text-xs text-muted-foreground mt-4">
-        Swipe left or right to see next card
+      <p className="text-center text-xs text-muted-foreground mt-6">
+        Swipe to see next card
       </p>
     </div>
   );
