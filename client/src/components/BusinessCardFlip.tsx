@@ -20,8 +20,8 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
 
   return (
     <div 
-      className="relative w-full max-w-md mx-auto px-4"
-      style={{ perspective: "1000px", height: "580px" }}
+      className="relative w-full max-w-md mx-auto px-4 py-8"
+      style={{ perspective: "1000px", height: "600px" }}
     >
       <motion.div
         className="relative w-full h-full cursor-pointer"

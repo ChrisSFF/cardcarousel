@@ -54,7 +54,7 @@ export function CardCarousel({ cards }: CardCarouselProps) {
   return (
     <div className="relative w-full" data-testid="card-carousel">
       {/* Card container */}
-      <div className="relative h-[580px] w-full overflow-hidden">
+      <div className="relative h-[600px] w-full">
         <AnimatePresence initial={false} custom={direction} mode="wait">
           <motion.div
             key={currentIndex}
