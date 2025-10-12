@@ -129,14 +129,13 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
             style={{ transformStyle: "preserve-3d" }}
             animate={{ rotateY: showPromo ? 180 : 0 }}
             transition={{ duration: 0.6, ease: "easeInOut" }}
-            onClick={card.promo ? handleFlip : undefined}
           >
             {/* Front of card - Contact Information */}
             <div 
               className="w-full"
               style={{ backfaceVisibility: "hidden" }}
             >
-              <Card className="p-6 space-y-3 cursor-pointer" data-testid="contact-card">
+              <Card className="p-6 space-y-3" data-testid="contact-card">
                     {/* Email */}
                     <a
                       href={`mailto:${card.email}`}
@@ -267,6 +266,7 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
                       : "linear-gradient(135deg, #8B3A4A 0%, #6B2A3A 100%)"
                   }}
                   data-testid="promo-card"
+                  onClick={handleFlip}
                 >
                   <div className="flex flex-col items-center justify-center space-y-6 text-white w-full">
                     {/* Promo title */}
