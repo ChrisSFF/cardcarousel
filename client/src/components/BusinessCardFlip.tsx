@@ -85,7 +85,7 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
             {/* Tap hint */}
             {card.promo && (
               <p className="text-xs text-muted-foreground mt-4">
-                Tap to see promotion
+                {card.id === 'sff' ? 'Tap to see more info on SFF' : 'Tap to see promotion'}
               </p>
             )}
           </div>
