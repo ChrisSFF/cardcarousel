@@ -61,8 +61,8 @@ export const businessCards: BusinessCard[] = [
     id: "rentalready",
     company: "RentalReady",
     logoPlaceholder: "/rentalready-logo.png",
-    email: "christian@rentalready.com",
-    website: "https://www.rentalready.com",
+    email: "christian.mischler@rentalready.com",
+    website: "https://rentalready.com",
     jobTitle: "Co-Founder & Chairman",
     promo: {
       title: "RentalReady",
