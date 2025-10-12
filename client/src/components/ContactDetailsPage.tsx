@@ -107,7 +107,7 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
             data-testid="link-email"
           >
             <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-              <Mail className="w-5 h-5 text-primary" />
+              <Mail className="w-5 h-5 text-foreground" />
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
@@ -127,7 +127,7 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
               data-testid="link-phone"
             >
               <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                <Phone className="w-5 h-5 text-primary" />
+                <Phone className="w-5 h-5 text-foreground" />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
@@ -173,7 +173,7 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
               data-testid="link-linkedin"
             >
               <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                <Linkedin className="w-5 h-5 text-primary" />
+                <img src="/linkedin-icon.png" alt="LinkedIn" className="w-5 h-5" />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
@@ -195,7 +195,7 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
             data-testid="link-website"
           >
             <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-              <Globe className="w-5 h-5 text-primary" />
+              <Globe className="w-5 h-5 text-foreground" />
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
