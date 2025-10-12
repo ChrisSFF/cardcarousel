@@ -375,14 +375,6 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
           </div>
         )}
 
-        {/* Connection Note - Always visible at bottom */}
-        {!showPromo && connectionNote && (
-          <Card className="p-4 bg-muted/50">
-            <p className="text-sm text-muted-foreground text-center italic whitespace-pre-line">
-              {connectionNote}
-            </p>
-          </Card>
-        )}
       </div>
     </div>
   );
