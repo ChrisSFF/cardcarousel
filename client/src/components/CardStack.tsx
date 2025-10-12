@@ -58,7 +58,7 @@ export function CardStack({ cards: initialCards }: CardStackProps) {
           return (
             <motion.div
               key={card.id}
-              className="absolute inset-0 bg-background"
+              className="absolute inset-0"
               style={{
                 zIndex: MAX_VISIBLE_CARDS - index,
               }}
