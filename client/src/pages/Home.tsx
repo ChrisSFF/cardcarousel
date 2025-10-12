@@ -1,11 +1,11 @@
-import { CardCarousel } from "@/components/CardCarousel";
+import { CardStack } from "@/components/CardStack";
 import { businessCards } from "@/data/cards";
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-background flex items-center justify-center">
       <div className="w-full">
-        <CardCarousel cards={businessCards} />
+        <CardStack cards={businessCards} />
       </div>
     </div>
   );
