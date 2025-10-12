@@ -39,6 +39,9 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
   const handleDownloadVCard = async () => {
     setIsDownloading(true);
     try {
+      // Detect if device is iPhone/iPad
+      const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+      
       const response = await fetch("/api/vcard", {
         method: "POST",
         headers: {
@@ -56,31 +59,40 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
         throw new Error("Failed to generate vCard");
       }
 
-      const blob = await response.blob();
-      const url = window.URL.createObjectURL(blob);
-      
-      // Create download link and trigger it
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `${contact.firstName}_${contact.lastName}.vcf`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      
-      // Clean up after a short delay to ensure download starts
-      setTimeout(() => {
-        window.URL.revokeObjectURL(url);
-      }, 100);
+      if (isIOS) {
+        // For iOS: Use data URI to open native contacts interface
+        const vCardText = await response.text();
+        const dataUri = `data:text/vcard;charset=utf-8,${encodeURIComponent(vCardText)}`;
+        window.location.href = dataUri;
+        
+        toast({
+          title: "Opening Contacts...",
+          description: "The native contacts app should open automatically.",
+        });
+      } else {
+        // For other devices: Download the file
+        const blob = await response.blob();
+        const url = window.URL.createObjectURL(blob);
+        
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${contact.firstName}_${contact.lastName}.vcf`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        
+        setTimeout(() => {
+          window.URL.revokeObjectURL(url);
+        }, 100);
 
-      // Detect if user is on mobile device for the message
-      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-      
-      toast({
-        title: "Contact ready!",
-        description: isMobile 
-          ? "Tap the downloaded file to add to your contacts."
-          : "The contact has been downloaded to your device.",
-      });
+        const isAndroid = /Android/i.test(navigator.userAgent);
+        toast({
+          title: "Contact ready!",
+          description: isAndroid 
+            ? "Tap the downloaded file to add to your contacts."
+            : "The contact has been downloaded to your device.",
+        });
+      }
     } catch (error) {
       toast({
         title: "Failed to open contact",
