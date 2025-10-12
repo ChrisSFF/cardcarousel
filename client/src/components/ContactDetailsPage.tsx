@@ -5,7 +5,7 @@ import { Card } from "@/components/ui/card";
 import { useState, useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { getLocationInfo, formatConnectionNote } from "@/utils/geolocation";
-import { motion, AnimatePresence, PanInfo } from "framer-motion";
+import { motion } from "framer-motion";
 
 interface ContactDetailsPageProps {
   card: BusinessCard;
@@ -30,21 +30,9 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
     });
   }, []);
 
-  // Swipe handling
-  const swipeConfidenceThreshold = 10000;
-  const swipePower = (offset: number, velocity: number) => {
-    return Math.abs(offset) * velocity;
-  };
-
-  const handleDragEnd = (e: any, { offset, velocity }: PanInfo) => {
-    const swipe = swipePower(offset.x, velocity.x);
-
+  const handleFlip = () => {
     if (card.promo) {
-      if (swipe < -swipeConfidenceThreshold && !showPromo) {
-        setShowPromo(true);
-      } else if (swipe > swipeConfidenceThreshold && showPromo) {
-        setShowPromo(false);
-      }
+      setShowPromo(!showPromo);
     }
   };
 
@@ -134,25 +122,21 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
           </div>
         </div>
 
-        {/* Swipeable content area */}
-        <div className="relative">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={showPromo ? "promo" : "contact"}
-              initial={{ x: showPromo ? 400 : -400, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              exit={{ x: showPromo ? -400 : 400, opacity: 0 }}
-              transition={{ duration: 0.3 }}
-              drag={card.promo ? "x" : false}
-              dragConstraints={{ left: 0, right: 0 }}
-              dragElastic={1}
-              onDragEnd={handleDragEnd}
+        {/* Flippable content area */}
+        <div className="relative" style={{ perspective: "1000px", minHeight: "400px" }}>
+          <motion.div
+            className="relative w-full"
+            style={{ transformStyle: "preserve-3d" }}
+            animate={{ rotateY: showPromo ? 180 : 0 }}
+            transition={{ duration: 0.6, ease: "easeInOut" }}
+            onClick={card.promo ? handleFlip : undefined}
+          >
+            {/* Front of card - Contact Information */}
+            <div 
               className="w-full"
+              style={{ backfaceVisibility: "hidden" }}
             >
-              {!showPromo ? (
-                <div>
-                  {/* Contact information card */}
-                  <Card className="p-6 space-y-3">
+              <Card className="p-6 space-y-3 cursor-pointer" data-testid="contact-card">
                     {/* Email */}
                     <a
                       href={`mailto:${card.email}`}
@@ -259,107 +243,106 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
                         </p>
                       </div>
                     </a>
-                  </Card>
-                </div>
-              ) : (
-                <div>
-                  {/* Promo card */}
-                  {card.promo && (
-                    <Card 
-                      className="p-8 py-12 flex flex-col items-center justify-center"
-                      style={{
-                        background: card.id === 'sff' 
-                          ? "linear-gradient(135deg, #E63946 0%, #C1121F 100%)"
-                          : card.id === 'deskimo'
-                          ? "linear-gradient(135deg, #1E6FD9 0%, #1557B0 100%)"
-                          : card.id === 'rentalready'
-                          ? "linear-gradient(135deg, #3D4F6D 0%, #2C3A52 100%)"
-                          : "linear-gradient(135deg, #8B3A4A 0%, #6B2A3A 100%)"
-                      }}
+              </Card>
+            </div>
+
+            {/* Back of card - Promotional Content */}
+            {card.promo && (
+              <div 
+                className="absolute inset-0 w-full"
+                style={{ 
+                  backfaceVisibility: "hidden",
+                  transform: "rotateY(180deg)"
+                }}
+              >
+                <Card 
+                  className="p-8 py-12 flex flex-col items-center justify-center cursor-pointer"
+                  style={{
+                    background: card.id === 'sff' 
+                      ? "linear-gradient(135deg, #E63946 0%, #C1121F 100%)"
+                      : card.id === 'deskimo'
+                      ? "linear-gradient(135deg, #1E6FD9 0%, #1557B0 100%)"
+                      : card.id === 'rentalready'
+                      ? "linear-gradient(135deg, #3D4F6D 0%, #2C3A52 100%)"
+                      : "linear-gradient(135deg, #8B3A4A 0%, #6B2A3A 100%)"
+                  }}
+                  data-testid="promo-card"
+                >
+                  <div className="flex flex-col items-center justify-center space-y-6 text-white w-full">
+                    {/* Promo title */}
+                    <div className="text-center space-y-2">
+                      <h3 className="text-2xl font-bold tracking-tight">
+                        {card.promo.title}
+                      </h3>
+                      <p className="text-sm opacity-95">
+                        {card.promo.description}
+                      </p>
+                    </div>
+
+                    {/* Promo Link Button */}
+                    <a
+                      href={card.promo.qrCodeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full"
+                      data-testid="link-promo"
+                      onClick={(e) => e.stopPropagation()}
                     >
-                      <div className="flex flex-col items-center justify-center space-y-6 text-white w-full">
-                        {/* Promo title */}
-                        <div className="text-center space-y-2">
-                          <h3 className="text-2xl font-bold tracking-tight">
-                            {card.promo.title}
-                          </h3>
-                          <p className="text-sm opacity-95">
-                            {card.promo.description}
+                      <Button
+                        variant="secondary"
+                        className="w-full bg-white text-foreground hover:bg-white/90 h-12 text-base font-semibold"
+                        size="lg"
+                      >
+                        {card.id === 'deskimo' ? 'Get the app' : 'Visit Website'}
+                        <ExternalLink className="w-5 h-5 ml-2" />
+                      </Button>
+                    </a>
+
+                    {/* Voucher code or additional text */}
+                    {card.promo.voucherCode && (
+                      <div className="text-center space-y-2 mt-4">
+                        {card.id === 'sff' || card.id === 'rentalready' ? (
+                          <p className="text-sm opacity-95 max-w-xs mx-auto leading-relaxed whitespace-pre-line">
+                            {card.promo.voucherCode}
                           </p>
-                        </div>
-
-                        {/* Promo Link Button */}
-                        <a
-                          href={card.promo.qrCodeUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="w-full"
-                          data-testid="link-promo"
-                        >
-                          <Button
-                            variant="secondary"
-                            className="w-full bg-white text-foreground hover:bg-white/90 h-12 text-base font-semibold"
-                            size="lg"
-                          >
-                            {card.id === 'deskimo' ? 'Get the app' : 'Visit Website'}
-                            <ExternalLink className="w-5 h-5 ml-2" />
-                          </Button>
-                        </a>
-
-                        {/* Voucher code or additional text */}
-                        {card.promo.voucherCode && (
-                          <div className="text-center space-y-2 mt-4">
-                            {card.id === 'sff' || card.id === 'rentalready' ? (
-                              <p className="text-sm opacity-95 max-w-xs mx-auto leading-relaxed whitespace-pre-line">
+                        ) : (
+                          <>
+                            <p className="text-xs uppercase tracking-wider opacity-90">
+                              {card.id === 'guestready' ? "15% off your next stay, use code" : "Voucher Code"}
+                            </p>
+                            <div className="bg-white/20 backdrop-blur-sm px-6 py-3 rounded-lg border border-white/30">
+                              <code className="text-2xl font-mono font-bold tracking-wider">
                                 {card.promo.voucherCode}
-                              </p>
-                            ) : (
-                              <>
-                                <p className="text-xs uppercase tracking-wider opacity-90">
-                                  {card.id === 'guestready' ? "15% off your next stay, use code" : "Voucher Code"}
-                                </p>
-                                <div className="bg-white/20 backdrop-blur-sm px-6 py-3 rounded-lg border border-white/30">
-                                  <code className="text-2xl font-mono font-bold tracking-wider">
-                                    {card.promo.voucherCode}
-                                  </code>
-                                </div>
-                              </>
-                            )}
-                          </div>
+                              </code>
+                            </div>
+                          </>
                         )}
                       </div>
-                    </Card>
-                  )}
-                </div>
-              )}
-            </motion.div>
-          </AnimatePresence>
-        </div>
+                    )}
 
-        {/* Swipe hint - positioned below the swipeable container */}
-        {card.promo && (
-          <div className="flex items-center justify-center min-h-[40px]">
-            {showPromo ? (
-              <div 
-                className="flex items-center justify-center gap-2 text-foreground cursor-pointer hover-elevate active-elevate-2 p-2 rounded-lg transition-all"
-                onClick={() => setShowPromo(false)}
-                data-testid="button-show-contact"
-              >
-                <ChevronRight className="w-4 h-4 rotate-180 animate-pulse" />
-                <p className="text-xs">Swipe right for contact details</p>
-              </div>
-            ) : (
-              <div 
-                className="flex items-center justify-center gap-2 text-muted-foreground cursor-pointer hover-elevate active-elevate-2 p-2 rounded-lg transition-all"
-                onClick={() => setShowPromo(true)}
-                data-testid="button-show-promo"
-              >
-                <p className="text-xs">
-                  {card.id === 'sff' ? 'For more info on SFF, swipe left' : 'Swipe left for exclusive offer'}
-                </p>
-                <ChevronRight className="w-4 h-4 animate-pulse" />
+                    {/* Tap hint */}
+                    <p className="text-xs opacity-75 mt-4">
+                      Tap to flip back
+                    </p>
+                  </div>
+                </Card>
               </div>
             )}
+          </motion.div>
+        </div>
+
+        {/* Tap hint - positioned below the flippable container */}
+        {card.promo && !showPromo && (
+          <div className="flex items-center justify-center min-h-[40px]">
+            <div 
+              className="flex items-center justify-center gap-2 text-muted-foreground cursor-pointer hover-elevate active-elevate-2 p-2 rounded-lg transition-all"
+              onClick={handleFlip}
+              data-testid="button-show-promo"
+            >
+              <p className="text-xs">
+                {card.id === 'sff' ? 'Tap to see more info on SFF' : 'Tap for exclusive offer'}
+              </p>
+            </div>
           </div>
         )}
 
