@@ -43,7 +43,7 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
                 <img 
                   src={card.logoPlaceholder} 
                   alt={card.company}
-                  className="h-20 w-auto object-contain"
+                  className={`w-auto object-contain ${card.id === 'swiss-founders-fund' ? 'h-16' : 'h-20'}`}
                 />
               ) : (
                 <div className="text-2xl font-bold text-foreground tracking-tight">
