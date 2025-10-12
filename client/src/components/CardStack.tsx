@@ -53,7 +53,7 @@ export function CardStack({ cards: initialCards }: CardStackProps) {
           const isTopCard = index === 0;
           const offset = index * 8; // Vertical offset for stacking effect
           const scale = 1 - index * 0.05; // Scale down cards behind
-          const opacity = 1 - index * 0.15; // Slightly fade cards behind
+          const opacity = isTopCard ? 1 : 0; // Only show top card, hide others completely
 
           return (
             <motion.div
