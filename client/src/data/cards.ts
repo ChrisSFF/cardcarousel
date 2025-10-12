@@ -4,10 +4,11 @@ import { BusinessCard, ContactInfo } from "@shared/schema";
 export const contactInfo: ContactInfo = {
   firstName: "Christian",
   lastName: "Mischler",
-  email: "christian@example.com",
-  phone: "+41 79 123 45 67",
-  linkedin: "https://www.linkedin.com/in/christianmischler",
-  website: "https://christianmischler.com",
+  email: "cm@sff.vc",
+  phone: "+41 79 673 07 91",
+  whatsapp: "+971 55 820 45 66",
+  linkedin: "https://www.linkedin.com/in/christianmischler/",
+  website: "https://sff.vc",
   note: "Looking forward to connecting!",
   photoUrl: "/profile.jpg",
 };
@@ -18,8 +19,8 @@ export const businessCards: BusinessCard[] = [
     id: "sff",
     company: "Swiss Founders Fund",
     logoPlaceholder: "/sff-logo.png",
-    email: "christian@swissfounders.fund",
-    website: "https://swissfounders.fund",
+    email: "cm@sff.vc",
+    website: "https://sff.vc",
     jobTitle: "Partner",
     promo: {
       title: "Swiss Founders Fund",

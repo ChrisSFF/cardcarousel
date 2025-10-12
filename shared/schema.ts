@@ -24,6 +24,7 @@ export const contactInfoSchema = z.object({
   lastName: z.string(),
   email: z.string().email(),
   phone: z.string().optional(),
+  whatsapp: z.string().optional(),
   linkedin: z.string().url().optional(),
   website: z.string().url().optional(),
   note: z.string().optional(),

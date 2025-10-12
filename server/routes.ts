@@ -8,6 +8,7 @@ import { z } from "zod";
 const vCardGenerationSchema = z.object({
   contact: contactInfoSchema,
   card: businessCardSchema,
+  connectionNote: z.string().optional(),
 });
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -24,10 +25,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
 
-      const { contact, card } = validation.data;
+      const { contact, card, connectionNote } = validation.data;
 
       // Generate vCard content
-      const vCardContent = generateVCard(contact, card);
+      const vCardContent = generateVCard(contact, card, connectionNote);
 
       // Set headers for vCard download
       res.setHeader("Content-Type", "text/vcard; charset=utf-8");
@@ -49,7 +50,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 }
 
 // Generate vCard (VCF) content
-function generateVCard(contact: any, card: any): string {
+function generateVCard(contact: any, card: any, connectionNote?: string): string {
   const lines: string[] = [];
 
   // vCard 3.0 format
@@ -83,6 +84,11 @@ function generateVCard(contact: any, card: any): string {
     lines.push(`TEL;TYPE=CELL:${contact.phone}`);
   }
 
+  // WhatsApp
+  if (contact.whatsapp) {
+    lines.push(`TEL;TYPE=WHATSAPP:${contact.whatsapp}`);
+  }
+
   // Website - company website
   if (card.website) {
     lines.push(`URL;TYPE=WORK:${card.website}`);
@@ -112,8 +118,10 @@ function generateVCard(contact: any, card: any): string {
     lines.push(`PHOTO;VALUE=URI:${photoUrl}`);
   }
 
-  // Note
-  if (contact.note) {
+  // Note - use connection note if provided, otherwise use contact note
+  if (connectionNote) {
+    lines.push(`NOTE:${connectionNote}`);
+  } else if (contact.note) {
     lines.push(`NOTE:${contact.note}`);
   }
 

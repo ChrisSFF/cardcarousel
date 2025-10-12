@@ -1,9 +1,10 @@
-import { Mail, Phone, Linkedin, Globe, Download, User } from "lucide-react";
+import { Mail, Phone, Linkedin, Globe, Download, MessageCircle } from "lucide-react";
 import { ContactInfo, BusinessCard } from "@shared/schema";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
+import { getLocationInfo, formatConnectionNote } from "@/utils/geolocation";
 
 interface ContactDetailsPageProps {
   card: BusinessCard;
@@ -17,6 +18,10 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
   const handleDownloadVCard = async () => {
     setIsDownloading(true);
     try {
+      // Get location info for the connection note
+      const locationInfo = await getLocationInfo();
+      const connectionNote = formatConnectionNote(locationInfo);
+      
       const response = await fetch("/api/vcard", {
         method: "POST",
         headers: {
@@ -26,6 +31,7 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
           cardId: card.id,
           contact,
           card,
+          connectionNote,
         }),
       });
 
@@ -129,6 +135,29 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
             </a>
           )}
 
+          {/* WhatsApp */}
+          {contact.whatsapp && (
+            <a
+              href={`https://wa.me/${contact.whatsapp.replace(/[^0-9]/g, '')}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-4 p-3 rounded-lg hover-elevate active-elevate-2 transition-all group"
+              data-testid="link-whatsapp"
+            >
+              <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                <MessageCircle className="w-5 h-5 text-primary" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+                  WhatsApp
+                </p>
+                <p className="text-sm font-medium text-foreground">
+                  {contact.whatsapp}
+                </p>
+              </div>
+            </a>
+          )}
+
           {/* LinkedIn */}
           {contact.linkedin && (
             <a
@@ -146,7 +175,7 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
                   LinkedIn
                 </p>
                 <p className="text-sm font-medium text-foreground truncate">
-                  View Profile
+                  View Profile & Connect
                 </p>
               </div>
             </a>
