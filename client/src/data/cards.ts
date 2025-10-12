@@ -45,7 +45,7 @@ export const businessCards: BusinessCard[] = [
   {
     id: "guestready",
     company: "GuestReady",
-    logoPlaceholder: "GR",
+    logoPlaceholder: "/guestready-logo.png",
     email: "christian@guestready.com",
     website: "https://guestready.com",
     jobTitle: "Advisor",
