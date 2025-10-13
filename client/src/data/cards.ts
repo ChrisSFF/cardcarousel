@@ -16,10 +16,12 @@ export const contactInfoByPerson: Record<string, ContactInfo> = {
   reem: {
     firstName: "Reem",
     lastName: "Al Khatib",
-    email: "reem@yieldproperties.com",
-    linkedin: "https://www.linkedin.com/in/reemalkhatib/",
-    website: "https://yieldproperties.com",
+    email: "reem.alkhatib@yieldproperties.ae",
+    whatsapp: "+971 56 557 8866",
+    linkedin: "https://www.linkedin.com/in/reemkalkhatib/",
+    website: "https://yieldproperties.ae",
     note: "Looking forward to connecting!",
+    photoUrl: "/reem-profile.jpg",
   },
 };
 
@@ -90,13 +92,13 @@ export const businessCards: BusinessCard[] = [
     person: "reem",
     company: "Yield Properties",
     logoPlaceholder: "yield.",
-    email: "reem@yieldproperties.com",
-    website: "https://yieldproperties.com",
+    email: "reem.alkhatib@yieldproperties.ae",
+    website: "https://yieldproperties.ae",
     jobTitle: "Co-Founder & CEO",
     promo: {
       title: "Yield Properties",
       description: "Premium real estate solutions in Dubai",
-      qrCodeUrl: "https://yieldproperties.com",
+      qrCodeUrl: "https://yieldproperties.ae",
       voucherCode: "Get in touch to explore investment opportunities.",
     },
   },
@@ -105,7 +107,7 @@ export const businessCards: BusinessCard[] = [
     person: "reem",
     company: "Yield Interiors",
     logoPlaceholder: "Yield Interiors",
-    email: "reem@yieldinteriors.com",
+    email: "reem.alkhatib@yieldinteriors.com",
     website: "https://yieldinteriors.com",
     jobTitle: "Co-Founder & CEO",
     promo: {
