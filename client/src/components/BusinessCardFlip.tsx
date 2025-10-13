@@ -62,7 +62,10 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
         {showFront && (
           <div
             className="absolute inset-0 rounded-2xl bg-card shadow-xl"
-            style={{ backfaceVisibility: "hidden" }}
+            style={{ 
+              backfaceVisibility: "hidden",
+              WebkitBackfaceVisibility: "hidden"
+            }}
           >
           <div className="flex flex-col items-center justify-center h-full p-8 space-y-6">
             {/* Logo */}
@@ -151,6 +154,7 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
             className="absolute inset-0 rounded-2xl shadow-xl overflow-hidden"
             style={{
               backfaceVisibility: "hidden",
+              WebkitBackfaceVisibility: "hidden",
               transform: "rotateY(180deg)",
               background: card.id === 'sff' 
                 ? "linear-gradient(135deg, #E63946 0%, #C1121F 100%)" // Red from Swiss flag
