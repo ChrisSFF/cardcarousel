@@ -63,7 +63,8 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
           <div
             className="absolute inset-0 rounded-2xl bg-card shadow-xl"
             style={{ 
-              backfaceVisibility: "hidden"
+              backfaceVisibility: "hidden",
+              zIndex: isFlipped ? 1 : 2
             }}
           >
           <div className="flex flex-col items-center justify-center h-full p-8 space-y-6">
@@ -153,8 +154,8 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
             className="absolute inset-0 rounded-2xl shadow-xl overflow-hidden"
             style={{
               backfaceVisibility: "hidden",
-              WebkitBackfaceVisibility: "hidden",
               transform: "rotateY(180deg)",
+              zIndex: isFlipped ? 2 : 1,
               background: card.id === 'sff' 
                 ? "linear-gradient(135deg, #E63946 0%, #C1121F 100%)" // Red from Swiss flag
                 : card.id === 'deskimo'
