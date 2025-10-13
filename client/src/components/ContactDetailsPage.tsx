@@ -386,7 +386,7 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
               <ChevronRight className="w-4 h-4" />
               <p className="text-sm font-medium">
                 {card.id === 'sff' ? 'Tap to see more info on SFF' : 
-                 card.id === 'yield-properties' ? 'Tap to see more info on Yield Properties' :
+                 card.id === 'yield-properties' ? 'Interested in learning more?' :
                  card.id === 'yield-properties-crypto' ? 'Don\'t FOMO' :
                  card.id === 'yield-interiors' ? 'Tap to see more info on Yield Interiors' :
                  'Tap for exclusive offer'}
