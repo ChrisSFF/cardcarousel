@@ -284,7 +284,7 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
                 }}
               >
                 <Card 
-                  className="p-8 py-12 flex flex-col items-center justify-center cursor-pointer"
+                  className="p-8 py-12 flex flex-col items-center justify-center cursor-pointer overflow-hidden relative"
                   style={{
                     background: card.id === 'sff' 
                       ? "linear-gradient(135deg, #E63946 0%, #C1121F 100%)"
@@ -299,7 +299,20 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
                   data-testid="promo-card"
                   onClick={handleFlip}
                 >
-                  <div className="flex flex-col items-center justify-center space-y-6 text-white w-full">
+                  {card.id === 'yield-properties-crypto' && (
+                    <img 
+                      src="/bitcoin-icon.png" 
+                      alt="Bitcoin" 
+                      className="absolute w-40 h-40 opacity-20"
+                      style={{ 
+                        right: '-20px',
+                        top: '-20px',
+                        transform: 'rotate(-25deg)',
+                        zIndex: 0
+                      }}
+                    />
+                  )}
+                  <div className="flex flex-col items-center justify-center space-y-6 text-white w-full relative z-10">
                     {/* Promo title */}
                     <div className="text-center space-y-2">
                       <h3 className="text-2xl font-bold tracking-tight">
