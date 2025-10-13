@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { BusinessCard } from "@shared/schema";
 import { BusinessCardFlip } from "./BusinessCardFlip";
 import { motion, PanInfo } from "framer-motion";
@@ -11,6 +11,11 @@ interface CardStackProps {
 export function CardStack({ cards: initialCards }: CardStackProps) {
   const [cards, setCards] = useState(initialCards);
   const [exitDirection, setExitDirection] = useState(0);
+  
+  // Reset cards when initialCards prop changes (e.g., switching between people)
+  useEffect(() => {
+    setCards(initialCards);
+  }, [initialCards]);
   
   // Preload all card logos and profile image
   const logoUrls = cards.map(card => card.logoPlaceholder).filter(url => url.startsWith('/'));
