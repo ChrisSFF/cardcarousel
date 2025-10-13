@@ -97,9 +97,9 @@ export const businessCards: BusinessCard[] = [
     jobTitle: "Co-Founder & CEO",
     promo: {
       title: "Yield Properties",
-      description: "Premium real estate solutions in Dubai",
+      description: "Buy. Furnish. Lease. Relax.",
       qrCodeUrl: "https://yieldproperties.ae",
-      voucherCode: "Get in touch to explore investment opportunities.",
+      voucherCode: "Your trusted real estate investment partner in the UAE",
     },
   },
   {

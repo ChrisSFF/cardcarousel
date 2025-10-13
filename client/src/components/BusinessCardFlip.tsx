@@ -120,7 +120,10 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
             {/* Tap hint */}
             {card.promo && (
               <p className="text-xs text-muted-foreground mt-4">
-                {card.id === 'sff' ? 'Tap to see more info on SFF' : 'Tap to see promotion'}
+                {card.id === 'sff' ? 'Tap to see more info on SFF' : 
+                 card.id === 'yield-properties' ? 'Tap to see more info on Yield Properties' :
+                 card.id === 'yield-interiors' ? 'Tap to see more info on Yield Interiors' :
+                 'Tap to see promotion'}
               </p>
             )}
           </div>
@@ -139,6 +142,8 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
                 ? "linear-gradient(135deg, #1E6FD9 0%, #1557B0 100%)" // Blue from Deskimo logo
                 : card.id === 'rentalready'
                 ? "linear-gradient(135deg, #3D4F6D 0%, #2C3A52 100%)" // Navy blue from RentalReady logo
+                : card.id === 'yield-properties' || card.id === 'yield-interiors'
+                ? "#000000" // Black for Yield cards
                 : "linear-gradient(135deg, #8B3A4A 0%, #6B2A3A 100%)", // Deep red from GuestReady logo
             }}
           >
@@ -154,19 +159,21 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
               </div>
 
               {/* Promo QR Code */}
-              <div className="bg-white p-5 rounded-lg shadow-lg" data-testid={`promo-qr-${card.id}`}>
+              <div className={card.id === 'yield-properties' || card.id === 'yield-interiors' ? "bg-black p-5 rounded-lg shadow-lg" : "bg-white p-5 rounded-lg shadow-lg"} data-testid={`promo-qr-${card.id}`}>
                 <QRCodeSVG
                   value={card.promo.qrCodeUrl}
                   size={180}
                   level="H"
                   includeMargin={false}
+                  bgColor={card.id === 'yield-properties' || card.id === 'yield-interiors' ? "#000000" : "#FFFFFF"}
+                  fgColor={card.id === 'yield-properties' || card.id === 'yield-interiors' ? "#FFFFFF" : "#000000"}
                 />
               </div>
 
               {/* Voucher code or additional text */}
               {card.promo.voucherCode && (
                 <div className="text-center space-y-2 mt-4">
-                  {card.id === 'sff' || card.id === 'rentalready' ? (
+                  {card.id === 'sff' || card.id === 'rentalready' || card.id === 'yield-properties' || card.id === 'yield-interiors' ? (
                     <p className="text-sm opacity-95 max-w-xs mx-auto leading-relaxed whitespace-pre-line">
                       {card.promo.voucherCode}
                     </p>
