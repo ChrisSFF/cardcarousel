@@ -79,8 +79,9 @@ export function CardStack({ cards: initialCards }: CardStackProps) {
               }}
               transition={{
                 type: "spring",
-                stiffness: 300,
-                damping: 30,
+                stiffness: 200,
+                damping: 25,
+                mass: 0.8,
               }}
             >
               {isTopCard && exitDirection !== 0 ? (
