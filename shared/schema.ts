@@ -3,6 +3,7 @@ import { z } from "zod";
 // Business Card Schema
 export const businessCardSchema = z.object({
   id: z.string(),
+  person: z.string(), // Person identifier (e.g., 'chris', 'reem')
   company: z.string(),
   logoPlaceholder: z.string(),
   email: z.string().email(),
