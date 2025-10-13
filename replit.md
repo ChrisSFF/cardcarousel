@@ -16,9 +16,10 @@ Preferred communication style: Simple, everyday language.
 
 **UI Component System**: Shadcn/ui components built on Radix UI primitives, providing accessible and customizable UI elements. The design system uses the "new-york" style variant with Tailwind CSS for styling.
 
-**Routing**: Wouter for lightweight client-side routing with two main routes:
-- `/` - Home page with infinite card stack
-- `/:cardId` - Individual contact detail page
+**Routing**: Wouter for lightweight client-side routing with multi-person support:
+- `/` - Redirects to `/chris` (default person)
+- `/:person` - Card stack page for a specific person (e.g., `/chris`, `/reem`)
+- `/:person/:cardId` - Contact detail page with person context (e.g., `/chris/sff`)
 
 **State Management**: TanStack Query (React Query) for server state management, with custom query client configuration for API requests. Local component state managed with React hooks.
 
@@ -48,13 +49,20 @@ Preferred communication style: Simple, everyday language.
 ### Data Architecture
 
 **Schema Validation**: Zod schemas for runtime type validation:
-- `businessCardSchema` - Card data including company, logo, contact info, and optional promotional content
+- `businessCardSchema` - Card data including person identifier, company, logo, contact info, and optional promotional content
 - `contactInfoSchema` - Personal contact information
 - `vCardRequestSchema` - vCard generation requests
 
 **Type Safety**: TypeScript types generated from Zod schemas ensure type consistency across client and server.
 
-**Data Flow**: Static data defined in `client/src/data/cards.ts` containing sample business cards and contact information. In production, this would be replaced with API-fetched data.
+**Multi-Person System**: The application supports multiple people, each with their own set of business cards:
+- Each `BusinessCard` includes a `person` field (e.g., "chris", "reem") for organization
+- Contact information organized in `contactInfoByPerson` record for easy lookup
+- Helper functions: `getCardsByPerson(person)` filters cards, `getContactInfo(person)` retrieves contact data
+- QR codes generate person-specific URLs: `/{person}/{cardId}` (e.g., `/chris/sff`)
+- Each person's cards are isolated - visiting `/chris` shows only Christian's cards, `/reem` shows only Reem's cards
+
+**Data Flow**: Static data defined in `client/src/data/cards.ts` containing business cards and contact information organized by person. In production, this would be replaced with API-fetched data.
 
 ### External Dependencies
 
