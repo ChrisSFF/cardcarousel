@@ -53,7 +53,7 @@ export const businessCards: BusinessCard[] = [
     promo: {
       title: "Try Deskimo for free",
       description: "Redeem the voucher code below for AED 30 credit",
-      qrCodeUrl: "https://deskimo.me/new",
+      qrCodeUrl: "https://deskimo.me/now",
       voucherCode: "FIREIHAZ",
     },
   },
