@@ -292,6 +292,8 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
                       ? "linear-gradient(135deg, #1E6FD9 0%, #1557B0 100%)"
                       : card.id === 'rentalready'
                       ? "linear-gradient(135deg, #3D4F6D 0%, #2C3A52 100%)"
+                      : card.id === 'yield-properties' || card.id === 'yield-properties-crypto' || card.id === 'yield-interiors'
+                      ? "#000000"
                       : "linear-gradient(135deg, #8B3A4A 0%, #6B2A3A 100%)"
                   }}
                   data-testid="promo-card"
@@ -330,7 +332,7 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
                     {/* Voucher code or additional text */}
                     {card.promo.voucherCode && (
                       <div className="text-center space-y-2 mt-4">
-                        {card.id === 'sff' || card.id === 'rentalready' ? (
+                        {card.id === 'sff' || card.id === 'rentalready' || card.id === 'yield-properties' || card.id === 'yield-properties-crypto' || card.id === 'yield-interiors' ? (
                           <p className="text-sm opacity-95 max-w-xs mx-auto leading-relaxed whitespace-pre-line">
                             {card.promo.voucherCode}
                           </p>
@@ -370,7 +372,11 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
             >
               <ChevronRight className="w-4 h-4" />
               <p className="text-sm font-medium">
-                {card.id === 'sff' ? 'Tap to see more info on SFF' : 'Tap for exclusive offer'}
+                {card.id === 'sff' ? 'Tap to see more info on SFF' : 
+                 card.id === 'yield-properties' ? 'Tap to see more info on Yield Properties' :
+                 card.id === 'yield-properties-crypto' ? 'Tap for free consultation' :
+                 card.id === 'yield-interiors' ? 'Tap to see more info on Yield Interiors' :
+                 'Tap for exclusive offer'}
               </p>
             </div>
           </div>
