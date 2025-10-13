@@ -388,7 +388,7 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
                 {card.id === 'sff' ? 'Tap to see more info on SFF' : 
                  card.id === 'yield-properties' ? 'Interested in learning more?' :
                  card.id === 'yield-properties-crypto' ? 'Don\'t FOMO' :
-                 card.id === 'yield-interiors' ? 'Tap to see more info on Yield Interiors' :
+                 card.id === 'yield-interiors' ? 'Reimagine your space' :
                  'Tap for exclusive offer'}
               </p>
             </div>
