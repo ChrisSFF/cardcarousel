@@ -87,7 +87,7 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
                       style={{ 
                         right: 'calc(50% - 80px)',
                         top: '50%',
-                        transform: 'translate(0, -50%) rotate(-15deg)',
+                        transform: 'translate(0, -50%) rotate(-25deg)',
                         zIndex: 0
                       }}
                     />
