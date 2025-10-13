@@ -167,7 +167,7 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
               <img 
                 src="/bitcoin-icon.png" 
                 alt="Bitcoin" 
-                className="absolute w-40 h-40 opacity-15"
+                className="absolute w-40 h-40 opacity-20"
                 style={{ 
                   right: '-20px',
                   top: '-20px',
