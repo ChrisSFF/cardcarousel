@@ -78,10 +78,8 @@ export function CardStack({ cards: initialCards }: CardStackProps) {
                 opacity: opacity,
               }}
               transition={{
-                type: "spring",
-                stiffness: 200,
-                damping: 25,
-                mass: 0.8,
+                duration: 0.4,
+                ease: "easeInOut",
               }}
             >
               {isTopCard && exitDirection !== 0 ? (
