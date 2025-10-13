@@ -10,6 +10,7 @@ interface BusinessCardFlipProps {
 
 export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
   const [isFlipped, setIsFlipped] = useState(false);
+  const [isAnimating, setIsAnimating] = useState(false);
   // Add timestamp to URL so connection time is fixed when QR code is scanned
   // Use useMemo to ensure the timestamp is only generated once, preventing QR code flicker
   const cardUrl = useMemo(() => {
@@ -18,6 +19,7 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
 
   const handleTap = () => {
     if (isActive && card.promo) {
+      setIsAnimating(true);
       setIsFlipped(!isFlipped);
     }
   };
@@ -27,8 +29,8 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
       className="relative w-full max-w-md mx-auto px-4 py-8"
       style={{ perspective: "1000px", height: "600px" }}
     >
-      {/* Background overlay - only visible during flip to hide cards below */}
-      {isFlipped && (
+      {/* Background overlay - visible during flip animation to hide cards below */}
+      {(isFlipped || isAnimating) && (
         <div className="absolute inset-0 bg-background z-0" />
       )}
       
@@ -37,6 +39,7 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
         style={{ transformStyle: "preserve-3d" }}
         animate={{ rotateY: isFlipped ? 180 : 0 }}
         transition={{ duration: 0.6, ease: "easeInOut" }}
+        onAnimationComplete={() => setIsAnimating(false)}
         onClick={handleTap}
         data-testid={`card-${card.id}`}
       >
