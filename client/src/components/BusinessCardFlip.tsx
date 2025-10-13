@@ -2,6 +2,7 @@ import { useState, useMemo } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { BusinessCard } from "@shared/schema";
 import { motion } from "framer-motion";
+import { getContactInfo } from "@/data/cards";
 
 interface BusinessCardFlipProps {
   card: BusinessCard;
@@ -11,6 +12,8 @@ interface BusinessCardFlipProps {
 export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
   const [isFlipped, setIsFlipped] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
+  const contactInfo = getContactInfo(card.person);
+  
   // Add timestamp to URL so connection time is fixed when QR code is scanned
   // Use useMemo to ensure the timestamp is only generated once, preventing QR code flicker
   const cardUrl = useMemo(() => {
@@ -61,6 +64,17 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
                     'h-20'
                   }`}
                 />
+              ) : card.logoPlaceholder === 'yield.' ? (
+                <div 
+                  className="text-4xl font-bold tracking-tight"
+                  style={{ 
+                    color: 'rgb(26, 26, 26)',
+                    fontFamily: 'League Spartan, sans-serif',
+                    fontWeight: 700
+                  }}
+                >
+                  yield.
+                </div>
               ) : (
                 <div className="text-2xl font-bold text-foreground tracking-tight">
                   {card.logoPlaceholder}
@@ -83,7 +97,7 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
             {/* Name and position */}
             <div className="text-center space-y-2">
               <h2 className="text-2xl font-semibold text-foreground tracking-tight">
-                Christian Mischler
+                {contactInfo ? `${contactInfo.firstName} ${contactInfo.lastName}` : 'Unknown'}
               </h2>
               <p className="text-sm font-medium text-muted-foreground uppercase tracking-wide">
                 {card.jobTitle}

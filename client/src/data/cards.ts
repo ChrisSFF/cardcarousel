@@ -13,7 +13,14 @@ export const contactInfoByPerson: Record<string, ContactInfo> = {
     note: "Looking forward to connecting!",
     photoUrl: "/profile.jpg",
   },
-  // Add Reem's contact info here in the future
+  reem: {
+    firstName: "Reem",
+    lastName: "Al Khatib",
+    email: "reem@yieldproperties.com",
+    linkedin: "https://www.linkedin.com/in/reemalkhatib/",
+    website: "https://yieldproperties.com",
+    note: "Looking forward to connecting!",
+  },
 };
 
 // All business cards
@@ -76,6 +83,36 @@ export const businessCards: BusinessCard[] = [
       description: "The most advanced PMS for vacation rentals.",
       qrCodeUrl: "https://www.rentalready.com",
       voucherCode: "Get 3 months free – mention this offer in your sales call.",
+    },
+  },
+  {
+    id: "yield-properties",
+    person: "reem",
+    company: "Yield Properties",
+    logoPlaceholder: "yield.",
+    email: "reem@yieldproperties.com",
+    website: "https://yieldproperties.com",
+    jobTitle: "Co-Founder & CEO",
+    promo: {
+      title: "Yield Properties",
+      description: "Premium real estate solutions in Dubai",
+      qrCodeUrl: "https://yieldproperties.com",
+      voucherCode: "Get in touch to explore investment opportunities.",
+    },
+  },
+  {
+    id: "yield-interiors",
+    person: "reem",
+    company: "Yield Interiors",
+    logoPlaceholder: "Yield Interiors",
+    email: "reem@yieldinteriors.com",
+    website: "https://yieldinteriors.com",
+    jobTitle: "Co-Founder & CEO",
+    promo: {
+      title: "Yield Interiors",
+      description: "Transforming spaces with exceptional design",
+      qrCodeUrl: "https://yieldinteriors.com",
+      voucherCode: "Contact us for a complimentary design consultation.",
     },
   },
 ];
