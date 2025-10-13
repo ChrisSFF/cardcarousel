@@ -377,7 +377,12 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
 
         {/* Tap hint - positioned below the flippable container */}
         {card.promo && !showPromo && (
-          <div className="flex items-center justify-center">
+          <div className="flex flex-col items-center justify-center gap-3">
+            {card.id === 'yield-properties-crypto' && (
+              <p className="text-2xl font-bold text-foreground tracking-tight">
+                Don't FOMO
+              </p>
+            )}
             <div 
               className="flex items-center justify-center gap-2 text-foreground cursor-pointer hover-elevate active-elevate-2 px-6 py-3 rounded-lg border border-border bg-card transition-all"
               onClick={handleFlip}
