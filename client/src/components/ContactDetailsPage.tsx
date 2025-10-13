@@ -377,12 +377,7 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
 
         {/* Tap hint - positioned below the flippable container */}
         {card.promo && !showPromo && (
-          <div className="flex flex-col items-center justify-center gap-3">
-            {card.id === 'yield-properties-crypto' && (
-              <p className="text-2xl font-bold text-foreground tracking-tight">
-                Don't FOMO
-              </p>
-            )}
+          <div className="flex items-center justify-center">
             <div 
               className="flex items-center justify-center gap-2 text-foreground cursor-pointer hover-elevate active-elevate-2 px-6 py-3 rounded-lg border border-border bg-card transition-all"
               onClick={handleFlip}
@@ -392,7 +387,7 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
               <p className="text-sm font-medium">
                 {card.id === 'sff' ? 'Tap to see more info on SFF' : 
                  card.id === 'yield-properties' ? 'Tap to see more info on Yield Properties' :
-                 card.id === 'yield-properties-crypto' ? 'Tap for free consultation' :
+                 card.id === 'yield-properties-crypto' ? 'Don\'t FOMO' :
                  card.id === 'yield-interiors' ? 'Tap to see more info on Yield Interiors' :
                  'Tap for exclusive offer'}
               </p>
