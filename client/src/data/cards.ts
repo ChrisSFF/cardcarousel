@@ -112,7 +112,7 @@ export const businessCards: BusinessCard[] = [
     jobTitle: "Founder & CEO",
     promo: {
       title: "Free Consultation",
-      description: "Book a 30mins complimentary consultation",
+      description: "Book a 15mins complimentary consultation",
       qrCodeUrl: "https://yieldproperties.ae/crypto",
       voucherCode: "Scale into RWA before the bear hits",
     },
