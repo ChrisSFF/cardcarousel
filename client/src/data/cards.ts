@@ -94,7 +94,7 @@ export const businessCards: BusinessCard[] = [
     logoPlaceholder: "yield.",
     email: "reem.alkhatib@yieldproperties.ae",
     website: "https://yieldproperties.ae",
-    jobTitle: "Co-Founder & CEO",
+    jobTitle: "Founder & CEO",
     promo: {
       title: "Yield Properties",
       description: "Buy. Furnish. Lease. Relax.",
@@ -109,7 +109,7 @@ export const businessCards: BusinessCard[] = [
     logoPlaceholder: "yield.",
     email: "reem.alkhatib@yieldproperties.ae",
     website: "https://yieldproperties.ae/crypto",
-    jobTitle: "Co-Founder & CEO",
+    jobTitle: "Founder & CEO",
     promo: {
       title: "Free Consultation",
       description: "Book a 30mins complimentary consultation",
@@ -124,7 +124,7 @@ export const businessCards: BusinessCard[] = [
     logoPlaceholder: "/yield-interiors-logo.jpeg",
     email: "reem.alkhatib@yieldinteriors.com",
     website: "https://yieldinteriors.com",
-    jobTitle: "Co-Founder & CEO",
+    jobTitle: "Founder & CEO",
     promo: {
       title: "Yield Interiors",
       description: "Transforming spaces with exceptional design",
