@@ -62,6 +62,17 @@ Preferred communication style: Simple, everyday language.
 - QR codes generate person-specific URLs: `/{person}/{cardId}` (e.g., `/chris/sff`)
 - Each person's cards are isolated - visiting `/chris` shows only Christian's cards, `/reem` shows only Reem's cards
 
+**Current People and Cards**:
+- **Christian Mischler** (`/chris`):
+  - Swiss Founders Fund (Partner)
+  - Deskimo (Co-Founder)
+  - GuestReady (Co-Founder & Chairman)
+  - RentalReady (Co-Founder & Chairman)
+  
+- **Reem Al Khatib** (`/reem`):
+  - Yield Properties (Co-Founder & CEO) - Logo styled with brand colors: rgb(26, 26, 26), League Spartan font
+  - Yield Interiors (Co-Founder & CEO) - Placeholder logo pending final asset
+
 **Data Flow**: Static data defined in `client/src/data/cards.ts` containing business cards and contact information organized by person. In production, this would be replaced with API-fetched data.
 
 ### External Dependencies
