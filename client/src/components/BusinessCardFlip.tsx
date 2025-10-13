@@ -14,8 +14,8 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
   // Add timestamp to URL so connection time is fixed when QR code is scanned
   // Use useMemo to ensure the timestamp is only generated once, preventing QR code flicker
   const cardUrl = useMemo(() => {
-    return `${window.location.origin}/${card.id}?t=${Date.now()}`;
-  }, [card.id]);
+    return `${window.location.origin}/${card.person}/${card.id}?t=${Date.now()}`;
+  }, [card.person, card.id]);
 
   const handleTap = () => {
     if (isActive && card.promo) {
