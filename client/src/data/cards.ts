@@ -103,6 +103,21 @@ export const businessCards: BusinessCard[] = [
     },
   },
   {
+    id: "yield-properties-crypto",
+    person: "reem",
+    company: "Yield Properties",
+    logoPlaceholder: "yield.",
+    email: "reem.alkhatib@yieldproperties.ae",
+    website: "https://yieldproperties.ae/crypto",
+    jobTitle: "Co-Founder & CEO",
+    promo: {
+      title: "Free Consultation",
+      description: "Book a 30mins complimentary consultation",
+      qrCodeUrl: "https://yieldproperties.ae/crypto",
+      voucherCode: "Scale into RWA before the bear hits",
+    },
+  },
+  {
     id: "yield-interiors",
     person: "reem",
     company: "Yield Interiors",
