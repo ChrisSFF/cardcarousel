@@ -106,7 +106,7 @@ export const businessCards: BusinessCard[] = [
     id: "yield-interiors",
     person: "reem",
     company: "Yield Interiors",
-    logoPlaceholder: "Yield Interiors",
+    logoPlaceholder: "/yield-interiors-logo.jpeg",
     email: "reem.alkhatib@yieldinteriors.com",
     website: "https://yieldinteriors.com",
     jobTitle: "Co-Founder & CEO",

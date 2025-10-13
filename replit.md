@@ -71,7 +71,7 @@ Preferred communication style: Simple, everyday language.
   
 - **Reem Al Khatib** (`/reem`):
   - Yield Properties (Co-Founder & CEO) - Logo styled with brand colors: rgb(26, 26, 26), League Spartan font
-  - Yield Interiors (Co-Founder & CEO) - Placeholder logo pending final asset
+  - Yield Interiors (Co-Founder & CEO) - Custom logo image
 
 **Data Flow**: Static data defined in `client/src/data/cards.ts` containing business cards and contact information organized by person. In production, this would be replaced with API-fetched data.
 
