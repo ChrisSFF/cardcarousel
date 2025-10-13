@@ -109,7 +109,7 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
               <img
                 src={contact.photoUrl}
                 alt={`${contact.firstName} ${contact.lastName}`}
-                className="w-24 h-24 rounded-full border-2 border-border object-cover"
+                className="w-24 h-24 rounded-full border-2 border-border object-cover object-top"
                 data-testid="profile-photo"
               />
             ) : (
