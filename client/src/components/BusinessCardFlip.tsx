@@ -63,8 +63,7 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
           <div
             className="absolute inset-0 rounded-2xl bg-card shadow-xl"
             style={{ 
-              backfaceVisibility: "hidden",
-              WebkitBackfaceVisibility: "hidden"
+              backfaceVisibility: "hidden"
             }}
           >
           <div className="flex flex-col items-center justify-center h-full p-8 space-y-6">
