@@ -1,8 +1,14 @@
 import { useEffect } from "react";
+import { useRoute } from "wouter";
 import { CardStack } from "@/components/CardStack";
-import { businessCards } from "@/data/cards";
+import { getCardsByPerson } from "@/data/cards";
+import NotFound from "./not-found";
 
 export default function Home() {
+  const [, params] = useRoute("/:person");
+  const person = params?.person || "";
+  const cards = getCardsByPerson(person);
+
   useEffect(() => {
     // Prevent scrolling when on home page (including mobile)
     const originalStyle = {
@@ -36,10 +42,15 @@ export default function Home() {
     };
   }, []);
 
+  // Show 404 if person has no cards
+  if (cards.length === 0) {
+    return <NotFound />;
+  }
+
   return (
     <div className="h-screen bg-background flex items-center justify-center overflow-hidden touch-none">
       <div className="w-full">
-        <CardStack cards={businessCards} />
+        <CardStack cards={cards} />
       </div>
     </div>
   );
