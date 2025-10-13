@@ -1,22 +1,26 @@
 import { BusinessCard, ContactInfo } from "@shared/schema";
 
-// Shared contact information for Christian Mischler
-export const contactInfo: ContactInfo = {
-  firstName: "Christian",
-  lastName: "Mischler",
-  email: "cm@sff.vc",
-  phone: "+41 79 673 07 91",
-  whatsapp: "+971 55 820 45 66",
-  linkedin: "https://www.linkedin.com/in/christianmischler/",
-  website: "https://sff.vc",
-  note: "Looking forward to connecting!",
-  photoUrl: "/profile.jpg",
+// Contact information organized by person
+export const contactInfoByPerson: Record<string, ContactInfo> = {
+  chris: {
+    firstName: "Christian",
+    lastName: "Mischler",
+    email: "cm@sff.vc",
+    phone: "+41 79 673 07 91",
+    whatsapp: "+971 55 820 45 66",
+    linkedin: "https://www.linkedin.com/in/christianmischler/",
+    website: "https://sff.vc",
+    note: "Looking forward to connecting!",
+    photoUrl: "/profile.jpg",
+  },
+  // Add Reem's contact info here in the future
 };
 
-// Business cards with different companies
+// All business cards
 export const businessCards: BusinessCard[] = [
   {
     id: "sff",
+    person: "chris",
     company: "Swiss Founders Fund",
     logoPlaceholder: "/sff-logo.png",
     email: "cm@sff.vc",
@@ -31,6 +35,7 @@ export const businessCards: BusinessCard[] = [
   },
   {
     id: "deskimo",
+    person: "chris",
     company: "Deskimo",
     logoPlaceholder: "/deskimo-logo.png",
     email: "christian.mischler@deskimo.com",
@@ -45,6 +50,7 @@ export const businessCards: BusinessCard[] = [
   },
   {
     id: "guestready",
+    person: "chris",
     company: "GuestReady",
     logoPlaceholder: "/guestready-logo.png",
     email: "christian.mischler@guestready.com",
@@ -59,6 +65,7 @@ export const businessCards: BusinessCard[] = [
   },
   {
     id: "rentalready",
+    person: "chris",
     company: "RentalReady",
     logoPlaceholder: "/rentalready-logo.png",
     email: "christian.mischler@rentalready.com",
@@ -72,3 +79,16 @@ export const businessCards: BusinessCard[] = [
     },
   },
 ];
+
+// Helper function to get cards for a specific person
+export function getCardsByPerson(person: string): BusinessCard[] {
+  return businessCards.filter((card) => card.person === person);
+}
+
+// Helper function to get contact info for a specific person
+export function getContactInfo(person: string): ContactInfo | undefined {
+  return contactInfoByPerson[person];
+}
+
+// Legacy export for backwards compatibility (can be removed once all references are updated)
+export const contactInfo = contactInfoByPerson.chris;
