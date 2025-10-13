@@ -107,6 +107,34 @@ Preferred communication style: Simple, everyday language.
 
 **Design Philosophy**: The application follows a "reference-based minimalist approach" emphasizing professional elegance, instant clarity, and touch-optimized interactions. Every UI element serves a functional purpose with no decorative clutter, suitable for high-stakes networking environments.
 
+### Card Stack Implementation
+
+**Infinite Swipeable Stack**: BusinessCardFlip components displayed in an infinite loop using Framer Motion animations:
+- **Stack Display**: Shows 2 cards at once (top card + next card slightly behind for depth effect)
+- **Swipe Animation**: Top card exits via drag gesture, moves to bottom of array for infinite cycling
+- **Flip Animation**: 3D CSS transform with backface-visibility for card flip effect
+
+**Key Technical Solutions**:
+1. **Conditional Face Rendering**: Only active card face remains in DOM after animation completes
+   - `showFront = !isFlipped || isAnimating` - front visible when not flipped, or during animation
+   - `showBack = isFlipped || isAnimating` - back visible when flipped, or during animation
+   - Ensures Playwright test compatibility and accessibility (removes inactive face from DOM)
+
+2. **Render Version Counter**: Forces complete component remount after swipes
+   - Incremented in key: `key={${card.id}-${index}-${renderVersion}}`
+   - Prevents state bleed between card positions
+   - Critical for 2-card stacks where both cards always in visible array
+
+3. **Dynamic Visible Cards**: `cardsToShow = exitDirection !== 0 ? 1 : MAX_VISIBLE_CARDS`
+   - During swipe: only exiting card rendered (prevents ghost cards)
+   - After swipe: 2 cards rendered (stack effect)
+
+4. **Flip State Reset**: `useEffect(() => { setIsFlipped(false); }, [card.id, isActive])`
+   - Resets flip when card changes position or becomes active
+   - Ensures cards return to front (QR code) side when cycling back
+
+**Animation Timing**: 300ms swipe exit + state updates ensure clean transitions without visual artifacts
+
 ### iOS Native Contacts Integration
 
 **vCard Format**: The application generates iOS-compatible vCard 3.0 files with the following optimizations:

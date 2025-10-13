@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { BusinessCard } from "@shared/schema";
 import { motion } from "framer-motion";
@@ -10,9 +10,16 @@ interface BusinessCardFlipProps {
 }
 
 export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
+  // Always start with front side showing
   const [isFlipped, setIsFlipped] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
   const contactInfo = getContactInfo(card.person);
+  
+  // Reset flip state when card becomes active or when card changes
+  useEffect(() => {
+    setIsFlipped(false);
+    setIsAnimating(false);
+  }, [card.id, isActive]);
   
   // Add timestamp to URL so connection time is fixed when QR code is scanned
   // Use useMemo to ensure the timestamp is only generated once, preventing QR code flicker
@@ -26,6 +33,10 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
       setIsFlipped(!isFlipped);
     }
   };
+  
+  // Control face visibility: show both during animation, only active face after
+  const showFront = !isFlipped || isAnimating;
+  const showBack = isFlipped || isAnimating;
 
   return (
     <div 
@@ -40,6 +51,7 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
       <motion.div
         className="relative w-full h-full cursor-pointer z-10"
         style={{ transformStyle: "preserve-3d" }}
+        initial={{ rotateY: 0 }}
         animate={{ rotateY: isFlipped ? 180 : 0 }}
         transition={{ duration: 0.6, ease: "easeInOut" }}
         onAnimationComplete={() => setIsAnimating(false)}
@@ -47,10 +59,11 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
         data-testid={`card-${card.id}`}
       >
         {/* Front of card */}
-        <div
-          className="absolute inset-0 rounded-2xl bg-card shadow-xl"
-          style={{ backfaceVisibility: "hidden" }}
-        >
+        {showFront && (
+          <div
+            className="absolute inset-0 rounded-2xl bg-card shadow-xl"
+            style={{ backfaceVisibility: "hidden" }}
+          >
           <div className="flex flex-col items-center justify-center h-full p-8 space-y-6">
             {/* Logo */}
             <div className="flex items-center justify-center h-24 w-full">
@@ -112,9 +125,9 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
             )}
           </div>
         </div>
-
+        )}
         {/* Back of card - Promotional content */}
-        {card.promo && (
+        {card.promo && showBack && (
           <div
             className="absolute inset-0 rounded-2xl shadow-xl"
             style={{

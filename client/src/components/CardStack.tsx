@@ -11,10 +11,13 @@ interface CardStackProps {
 export function CardStack({ cards: initialCards }: CardStackProps) {
   const [cards, setCards] = useState(initialCards);
   const [exitDirection, setExitDirection] = useState(0);
+  const [renderVersion, setRenderVersion] = useState(0);
   
   // Reset cards when initialCards prop changes (e.g., switching between people)
   useEffect(() => {
     setCards(initialCards);
+    setExitDirection(0);
+    setRenderVersion(0);
   }, [initialCards]);
   
   // Preload all card logos and profile image
@@ -42,13 +45,16 @@ export function CardStack({ cards: initialCards }: CardStackProps) {
           return [...rest, topCard];
         });
         setExitDirection(0);
+        setRenderVersion(v => v + 1);
       }, 300);
     }
   };
 
   // Only render 2 cards: current and next (no cards behind to bleed through)
+  // But during exit animation, only show the exiting card
   const MAX_VISIBLE_CARDS = 2;
-  const visibleCards = cards.slice(0, MAX_VISIBLE_CARDS);
+  const cardsToShow = exitDirection !== 0 ? 1 : MAX_VISIBLE_CARDS;
+  const visibleCards = cards.slice(0, cardsToShow);
 
   return (
     <div className="relative w-full" data-testid="card-stack">
@@ -62,7 +68,7 @@ export function CardStack({ cards: initialCards }: CardStackProps) {
 
           return (
             <motion.div
-              key={card.id}
+              key={`${card.id}-${index}-${renderVersion}`}
               className="absolute inset-0"
               style={{
                 zIndex: MAX_VISIBLE_CARDS - index,
