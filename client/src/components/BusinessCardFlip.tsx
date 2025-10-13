@@ -148,7 +148,7 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
         {/* Back of card - Promotional content */}
         {card.promo && showBack && (
           <div
-            className="absolute inset-0 rounded-2xl shadow-xl"
+            className="absolute inset-0 rounded-2xl shadow-xl overflow-hidden"
             style={{
               backfaceVisibility: "hidden",
               transform: "rotateY(180deg)",
@@ -163,7 +163,20 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
                 : "linear-gradient(135deg, #8B3A4A 0%, #6B2A3A 100%)", // Deep red from GuestReady logo
             }}
           >
-            <div className="flex flex-col items-center justify-center h-full p-8 space-y-6 text-white">
+            {card.id === 'yield-properties-crypto' && (
+              <img 
+                src="/bitcoin-icon.png" 
+                alt="Bitcoin" 
+                className="absolute w-40 h-40 opacity-15"
+                style={{ 
+                  right: '-20px',
+                  top: '-20px',
+                  transform: 'rotate(-25deg)',
+                  zIndex: 0
+                }}
+              />
+            )}
+            <div className="flex flex-col items-center justify-center h-full p-8 space-y-6 text-white relative z-10">
               {/* Promo title */}
               <div className="text-center space-y-2">
                 <h3 className="text-2xl font-bold tracking-tight">
