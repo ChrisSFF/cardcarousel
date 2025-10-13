@@ -60,7 +60,7 @@ export function CardStack({ cards: initialCards }: CardStackProps) {
         {visibleCards.map((card, index) => {
           const isTopCard = index === 0;
           const offset = index * 8; // Vertical offset for stacking effect
-          const scale = 1 - index * 0.05; // Scale down next card slightly
+          const scale = 1 - index * 0.02; // Smaller scale difference to reduce visual gap
           const opacity = 1; // Both cards fully visible
 
           return (
@@ -77,8 +77,8 @@ export function CardStack({ cards: initialCards }: CardStackProps) {
                 opacity: opacity,
               }}
               transition={{
-                duration: 0.4,
-                ease: "easeInOut",
+                duration: 0.25,
+                ease: "easeOut",
               }}
             >
               {isTopCard && exitDirection !== 0 ? (
