@@ -45,7 +45,6 @@ export function CardStack({ cards: initialCards }: CardStackProps) {
           return [...rest, topCard];
         });
         setExitDirection(0);
-        setRenderVersion(v => v + 1);
       }, 300);
     }
   };
@@ -66,12 +65,12 @@ export function CardStack({ cards: initialCards }: CardStackProps) {
 
           return (
             <motion.div
-              key={`${card.id}-${index}-${renderVersion}`}
+              key={card.id}
               className="absolute inset-0"
               style={{
                 zIndex: MAX_VISIBLE_CARDS - index,
               }}
-              initial={false}
+              layout
               animate={{
                 y: offset,
                 scale: scale,
