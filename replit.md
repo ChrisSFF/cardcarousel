@@ -107,6 +107,26 @@ Preferred communication style: Simple, everyday language.
 
 **Design Philosophy**: The application follows a "reference-based minimalist approach" emphasizing professional elegance, instant clarity, and touch-optimized interactions. Every UI element serves a functional purpose with no decorative clutter, suitable for high-stakes networking environments.
 
+### Performance Optimizations
+
+**Image Optimization**: Profile photos converted to WebP format for 50-70% file size reduction:
+- Christian's profile: 34KB JPG → 17KB WebP (50% smaller)
+- Reem's profile: 521KB JPG → 157KB WebP (70% smaller)
+- Images use `<picture>` element with WebP source and JPEG fallback for browser compatibility
+
+**Loading Strategy**:
+- Loading spinner appears instantly on app startup (prevents blank white screen)
+- Font loading uses `display: swap` to show text immediately with system fonts, then swap to Inter when loaded
+- Person-specific resource preloading: Dynamic script detects URL path and preloads relevant profile photo and logo
+  - `/chris` path: Preloads profile.webp and sff-logo.png
+  - `/reem` path: Preloads reem-profile.webp and yield-interiors-logo.jpeg
+- Lazy loading for non-critical images (cards below the fold)
+
+**First Paint Performance**:
+- Critical resources preloaded based on current route
+- CSS-in-JS minimized to reduce render-blocking
+- Optimized for mobile web app usage (fast load when saved to home screen)
+
 ### Card Stack Implementation
 
 **Infinite Swipeable Stack**: BusinessCardFlip components displayed in an infinite loop using Framer Motion animations:
@@ -115,10 +135,12 @@ Preferred communication style: Simple, everyday language.
 - **Flip Animation**: 3D CSS transform with backface-visibility for card flip effect
 
 **Key Technical Solutions**:
-1. **Conditional Face Rendering**: Only active card face remains in DOM after animation completes
-   - `showFront = !isFlipped || isAnimating` - front visible when not flipped, or during animation
-   - `showBack = isFlipped || isAnimating` - back visible when flipped, or during animation
-   - Ensures Playwright test compatibility and accessibility (removes inactive face from DOM)
+1. **Rotation-Based Face Rendering**: Only one card face visible at any time during flip animation
+   - Uses Framer Motion's `onUpdate` callback to track rotation angle in real-time
+   - `showFront = rotationY < 90` - front visible when rotation less than 90 degrees
+   - `showBack = rotationY > 90` - back visible when rotation exceeds 90 degrees
+   - Ensures clean flip transition with no overlap between front and back faces
+   - Ensures Playwright test compatibility and accessibility (only active face in visible DOM)
 
 2. **Render Version Counter**: Forces complete component remount after swipes
    - Incremented in key: `key={${card.id}-${index}-${renderVersion}}`
