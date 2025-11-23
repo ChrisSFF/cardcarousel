@@ -74,6 +74,9 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
                 <img 
                   src={card.logoPlaceholder} 
                   alt={card.company}
+                  loading={isActive ? "eager" : "lazy"}
+                  decoding="async"
+                  fetchPriority={card.id === 'sff' ? "high" : "auto"}
                   className={`w-auto object-contain ${
                     card.id === 'sff' ? 'h-16' : 
                     card.id === 'guestready' || card.id === 'rentalready' ? 'h-20' : 
@@ -86,6 +89,8 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
                     <img 
                       src="/bitcoin-icon.png" 
                       alt="Bitcoin" 
+                      loading="lazy"
+                      decoding="async"
                       className="absolute w-16 h-16 opacity-30"
                       style={{ 
                         right: 'calc(50% - 80px)',
@@ -171,6 +176,8 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
               <img 
                 src="/bitcoin-icon.png" 
                 alt="Bitcoin" 
+                loading="lazy"
+                decoding="async"
                 className="absolute w-40 h-40 opacity-20"
                 style={{ 
                   right: '-20px',

@@ -109,6 +109,9 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
               <img
                 src={contact.photoUrl}
                 alt={`${contact.firstName} ${contact.lastName}`}
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
                 className="w-24 h-24 rounded-full border-2 border-border object-cover object-top"
                 data-testid="profile-photo"
               />
@@ -215,7 +218,7 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
                         data-testid="link-whatsapp"
                       >
                         <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                          <img src="/whatsapp-icon.png" alt="WhatsApp" className="w-5 h-5" />
+                          <img src="/whatsapp-icon.png" alt="WhatsApp" loading="lazy" decoding="async" className="w-5 h-5" />
                         </div>
                         <div className="flex-1 min-w-0">
                           <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
@@ -238,7 +241,7 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
                         data-testid="link-linkedin"
                       >
                         <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                          <img src="/linkedin-icon.png" alt="LinkedIn" className="w-5 h-5" />
+                          <img src="/linkedin-icon.png" alt="LinkedIn" loading="lazy" decoding="async" className="w-5 h-5" />
                         </div>
                         <div className="flex-1 min-w-0">
                           <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
@@ -303,6 +306,8 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
                     <img 
                       src="/bitcoin-icon.png" 
                       alt="Bitcoin" 
+                      loading="lazy"
+                      decoding="async"
                       className="absolute w-40 h-40 opacity-20"
                       style={{ 
                         right: '-20px',
