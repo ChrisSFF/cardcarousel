@@ -214,7 +214,7 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
                     {/* WhatsApp */}
                     {contact.whatsapp && (
                       <a
-                        href="https://wa.me/971558204566"
+                        href={`https://wa.me/${contact.whatsapp.replace(/[^0-9]/g, '')}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="flex items-center gap-4 p-2.5 rounded-lg hover-elevate active-elevate-2 transition-all group"
