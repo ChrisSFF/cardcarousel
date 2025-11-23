@@ -150,7 +150,8 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
             {/* Tap hint */}
             {card.promo && (
               <p className="text-xs text-muted-foreground mt-4">
-                {card.id === 'sff' ? 'Tap to see more info on SFF' : 
+                {card.id === 'sff' || card.id === 'sff-patrick' ? 'Tap to see more info on SFF' : 
+                 card.id === 'propera' ? 'Tap to see more info on Propera' :
                  card.id === 'yield-properties' ? 'Tap to see more info on Yield Properties' :
                  card.id === 'yield-properties-crypto' ? 'Tap for free consultation' :
                  card.id === 'yield-interiors' ? 'Tap to see more info on Yield Interiors' :
@@ -168,14 +169,14 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
               backfaceVisibility: "hidden",
               transform: "rotateY(180deg)",
               zIndex: isFlipped ? 2 : 1,
-              background: card.id === 'sff' 
+              background: card.id === 'sff' || card.id === 'sff-patrick'
                 ? "linear-gradient(135deg, #E63946 0%, #C1121F 100%)" // Red from Swiss flag
                 : card.id === 'deskimo'
                 ? "linear-gradient(135deg, #1E6FD9 0%, #1557B0 100%)" // Blue from Deskimo logo
-                : card.id === 'rentalready'
+                : card.id === 'rentalready' || card.id === 'rentalready-patrick'
                 ? "linear-gradient(135deg, #3D4F6D 0%, #2C3A52 100%)" // Navy blue from RentalReady logo
-                : card.id === 'yield-properties' || card.id === 'yield-properties-crypto' || card.id === 'yield-interiors'
-                ? "#000000" // Black for Yield cards
+                : card.id === 'yield-properties' || card.id === 'yield-properties-crypto' || card.id === 'yield-interiors' || card.id === 'propera'
+                ? "#000000" // Black for Yield cards and Propera
                 : "linear-gradient(135deg, #8B3A4A 0%, #6B2A3A 100%)", // Deep red from GuestReady logo
             }}
           >
@@ -206,28 +207,28 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
               </div>
 
               {/* Promo QR Code */}
-              <div className={card.id === 'yield-properties' || card.id === 'yield-properties-crypto' || card.id === 'yield-interiors' ? "bg-black p-5 rounded-lg shadow-lg" : "bg-white p-5 rounded-lg shadow-lg"} data-testid={`promo-qr-${card.id}`}>
+              <div className={card.id === 'yield-properties' || card.id === 'yield-properties-crypto' || card.id === 'yield-interiors' || card.id === 'propera' ? "bg-black p-5 rounded-lg shadow-lg" : "bg-white p-5 rounded-lg shadow-lg"} data-testid={`promo-qr-${card.id}`}>
                 <QRCodeSVG
                   value={card.promo.qrCodeUrl}
                   size={180}
                   level="H"
                   includeMargin={false}
-                  bgColor={card.id === 'yield-properties' || card.id === 'yield-properties-crypto' || card.id === 'yield-interiors' ? "#000000" : "#FFFFFF"}
-                  fgColor={card.id === 'yield-properties' || card.id === 'yield-properties-crypto' || card.id === 'yield-interiors' ? "#FFFFFF" : "#000000"}
+                  bgColor={card.id === 'yield-properties' || card.id === 'yield-properties-crypto' || card.id === 'yield-interiors' || card.id === 'propera' ? "#000000" : "#FFFFFF"}
+                  fgColor={card.id === 'yield-properties' || card.id === 'yield-properties-crypto' || card.id === 'yield-interiors' || card.id === 'propera' ? "#FFFFFF" : "#000000"}
                 />
               </div>
 
               {/* Voucher code or additional text */}
               {card.promo.voucherCode && (
                 <div className="text-center space-y-2 mt-4">
-                  {card.id === 'sff' || card.id === 'rentalready' || card.id === 'yield-properties' || card.id === 'yield-properties-crypto' || card.id === 'yield-interiors' ? (
+                  {card.id === 'sff' || card.id === 'sff-patrick' || card.id === 'propera' || card.id === 'rentalready' || card.id === 'rentalready-patrick' || card.id === 'yield-properties' || card.id === 'yield-properties-crypto' || card.id === 'yield-interiors' ? (
                     <p className="text-sm opacity-95 max-w-xs mx-auto leading-relaxed whitespace-pre-line">
                       {card.promo.voucherCode}
                     </p>
                   ) : (
                     <>
                       <p className="text-xs uppercase tracking-wider opacity-90">
-                        {card.id === 'guestready' ? "15% off your next stay, use code" : "Voucher Code"}
+                        {card.id === 'guestready' || card.id === 'guestready-patrick' ? "15% off your next stay, use code" : "Voucher Code"}
                       </p>
                       <div className="bg-white/20 backdrop-blur-sm px-6 py-3 rounded-lg border border-white/30">
                         <code className="text-2xl font-mono font-bold tracking-wider">
