@@ -95,8 +95,9 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
                   loading={isActive ? "eager" : "lazy"}
                   decoding="async"
                   className={`w-auto object-contain ${
-                    card.id === 'sff' ? 'h-16' : 
-                    card.id === 'guestready' || card.id === 'rentalready' ? 'h-20' : 
+                    card.id === 'sff' || card.id === 'sff-patrick' ? 'h-16' : 
+                    card.id === 'propera' ? 'h-10' :
+                    card.id === 'guestready' || card.id === 'guestready-patrick' || card.id === 'rentalready' || card.id === 'rentalready-patrick' ? 'h-20' : 
                     'h-20'
                   }`}
                 />
