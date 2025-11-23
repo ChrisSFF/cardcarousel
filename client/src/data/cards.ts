@@ -26,13 +26,13 @@ export const contactInfoByPerson: Record<string, ContactInfo> = {
   patrick: {
     firstName: "Patrick",
     lastName: "Degen",
-    email: "patrick@example.com",
-    phone: "+41 00 000 00 00",
-    whatsapp: "+41 00 000 00 00",
+    email: "pd@sff.vc",
+    phone: "+41 79 449 60 60",
+    whatsapp: "+41 79 449 60 60",
     linkedin: "https://www.linkedin.com/in/patrick-degen/",
     website: "https://sff.vc",
     note: "Looking forward to connecting!",
-    photoUrl: "/profile.webp",
+    photoUrl: "/patrick-profile.webp",
   },
 };
 
@@ -148,8 +148,8 @@ export const businessCards: BusinessCard[] = [
     person: "patrick",
     company: "Swiss Founders Fund",
     logoPlaceholder: "/sff-logo.png",
-    email: "patrick@example.com",
-    website: "https://sff.vc",
+    email: "pd@sff.vc",
+    website: "https://www.sff.vc",
     jobTitle: "Partner",
     promo: {
       title: "Swiss Founders Fund",
@@ -163,8 +163,8 @@ export const businessCards: BusinessCard[] = [
     person: "patrick",
     company: "Propera",
     logoPlaceholder: "/propera-logo.png",
-    email: "patrick@example.com",
-    website: "https://propera.ch",
+    email: "pd@propera.ch",
+    website: "https://www.propera.ch",
     jobTitle: "Co-Founder",
     promo: {
       title: "AI-Powered Drone Technology",
@@ -178,8 +178,8 @@ export const businessCards: BusinessCard[] = [
     person: "patrick",
     company: "GuestReady",
     logoPlaceholder: "/guestready-logo.png",
-    email: "patrick@example.com",
-    website: "https://guestready.com",
+    email: "patrick.degen@guestready.com",
+    website: "https://www.guestready.com",
     jobTitle: "Co-Founder & CFO",
     promo: {
       title: "GuestReady",
@@ -193,8 +193,8 @@ export const businessCards: BusinessCard[] = [
     person: "patrick",
     company: "RentalReady",
     logoPlaceholder: "/rentalready-logo.png",
-    email: "patrick@example.com",
-    website: "https://rentalready.com",
+    email: "patrick.degen@rentalready.com",
+    website: "https://www.rentalready.com",
     jobTitle: "Co-Founder & CFO",
     promo: {
       title: "RentalReady",
