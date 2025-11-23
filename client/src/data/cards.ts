@@ -167,7 +167,7 @@ export const businessCards: BusinessCard[] = [
     website: "https://www.propera.ch",
     jobTitle: "Co-Founder",
     promo: {
-      title: "AI-Powered Drone Technology",
+      title: "AI & Drohnen Technologie",
       description: "Lassen Sie ihr Gebäude durch Propera scannen",
       qrCodeUrl: "https://propera.ch",
       voucherCode: "Wir erkennen Fassadenprobleme auf den Millimeter genau!",
