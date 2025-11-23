@@ -18,11 +18,48 @@
     <title>Christian Mischler - Digital Business Card</title>
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
+    
+    <!-- Optimized font loading with display=swap to prevent render blocking -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=League+Spartan:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Preload critical first-card resources for faster initial render -->
+    <link rel="preload" as="image" href="/sff-logo.png" />
+    <link rel="preload" as="image" href="/profile.jpg" />
+    
+    <style>
+      /* Minimal loading styles to show immediately */
+      #loading-screen {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: hsl(240, 5%, 98%);
+        z-index: 9999;
+      }
+      #loading-spinner {
+        width: 40px;
+        height: 40px;
+        border: 3px solid hsl(220, 8%, 88%);
+        border-top-color: hsl(215, 90%, 55%);
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+      .loading-hidden {
+        display: none !important;
+      }
+    </style>
   </head>
   <body>
+    <!-- Loading screen shown immediately while app loads -->
+    <div id="loading-screen">
+      <div id="loading-spinner"></div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
