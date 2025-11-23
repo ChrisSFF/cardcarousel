@@ -29,7 +29,7 @@ export const contactInfoByPerson: Record<string, ContactInfo> = {
     email: "pd@sff.vc",
     phone: "+41 79 449 60 60",
     whatsapp: "+41 79 449 60 60",
-    linkedin: "https://www.linkedin.com/in/patrick-degen/",
+    linkedin: "https://www.linkedin.com/in/pdegen",
     website: "https://sff.vc",
     note: "Looking forward to connecting!",
     photoUrl: "/patrick-profile.webp",
