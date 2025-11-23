@@ -11,7 +11,7 @@ export const contactInfoByPerson: Record<string, ContactInfo> = {
     linkedin: "https://www.linkedin.com/in/christianmischler/",
     website: "https://sff.vc",
     note: "Looking forward to connecting!",
-    photoUrl: "/profile.jpg",
+    photoUrl: "/profile.webp",
   },
   reem: {
     firstName: "Reem",
@@ -21,7 +21,7 @@ export const contactInfoByPerson: Record<string, ContactInfo> = {
     linkedin: "https://www.linkedin.com/in/reemkalkhatib/",
     website: "https://yieldproperties.ae",
     note: "Looking forward to connecting!",
-    photoUrl: "/reem-profile.jpg",
+    photoUrl: "/reem-profile.webp",
   },
 };
 
