@@ -76,7 +76,6 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
                   alt={card.company}
                   loading={isActive ? "eager" : "lazy"}
                   decoding="async"
-                  fetchPriority={card.id === 'sff' ? "high" : "auto"}
                   className={`w-auto object-contain ${
                     card.id === 'sff' ? 'h-16' : 
                     card.id === 'guestready' || card.id === 'rentalready' ? 'h-20' : 

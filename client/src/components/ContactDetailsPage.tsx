@@ -111,7 +111,6 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
                 alt={`${contact.firstName} ${contact.lastName}`}
                 loading="eager"
                 decoding="async"
-                fetchPriority="high"
                 className="w-24 h-24 rounded-full border-2 border-border object-cover object-top"
                 data-testid="profile-photo"
               />
