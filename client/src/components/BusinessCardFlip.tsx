@@ -1,8 +1,10 @@
 import { useState, useMemo, useEffect } from "react";
+import type React from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { BusinessCard } from "@shared/schema";
 import { motion } from "framer-motion";
 import { getContactInfo } from "@/data/cards";
+import { useLocation } from "wouter";
 
 interface BusinessCardFlipProps {
   card: BusinessCard;
@@ -15,6 +17,7 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
   const [isAnimating, setIsAnimating] = useState(false);
   const [rotationY, setRotationY] = useState(0);
   const contactInfo = getContactInfo(card.person);
+  const [, navigate] = useLocation();
   
   // Reset flip state when card becomes active or when card changes
   useEffect(() => {
@@ -25,15 +28,22 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
   
   // Add timestamp to URL so connection time is fixed when QR code is scanned
   // Use useMemo to ensure the timestamp is only generated once, preventing QR code flicker
+  const timestamp = useMemo(() => Date.now(), [card.person, card.id]);
   const cardUrl = useMemo(() => {
-    return `${window.location.origin}/${card.person}/${card.id}?t=${Date.now()}`;
-  }, [card.person, card.id]);
+    return `${window.location.origin}/${card.person}/${card.id}?t=${timestamp}`;
+  }, [card.person, card.id, timestamp]);
 
   const handleTap = () => {
     if (isActive && card.promo) {
       setIsAnimating(true);
       setIsFlipped(!isFlipped);
     }
+  };
+
+  const handleNavigateToContact = (e: React.MouseEvent<HTMLDivElement | HTMLButtonElement>) => {
+    e.stopPropagation();
+    // Navigate without query params for in-app routing (query params only needed for QR code scans)
+    navigate(`/${card.person}/${card.id}`);
   };
   
   // Control face visibility based on rotation progress
@@ -125,8 +135,13 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
               )}
             </div>
 
-            {/* QR Code */}
-            <div className="p-5 rounded-lg shadow-lg" style={{ backgroundColor: '#FFFFFF' }} data-testid={`qr-code-${card.id}`}>
+            {/* QR Code - Clickable */}
+            <div 
+              onClick={handleNavigateToContact}
+              className="p-5 rounded-lg shadow-lg cursor-pointer hover:shadow-2xl transition-shadow" 
+              style={{ backgroundColor: '#FFFFFF' }} 
+              data-testid={`qr-code-${card.id}`}
+            >
               <QRCodeSVG
                 value={cardUrl}
                 size={200}
@@ -146,6 +161,15 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
                 {card.jobTitle}
               </p>
             </div>
+
+            {/* View Contact Details Button */}
+            <button
+              onClick={handleNavigateToContact}
+              className="text-sm text-primary hover:underline font-medium"
+              data-testid={`link-contact-details-${card.id}`}
+            >
+              View Contact Details
+            </button>
 
             {/* Tap hint */}
             {card.promo && (
