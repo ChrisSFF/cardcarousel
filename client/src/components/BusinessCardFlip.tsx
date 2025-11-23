@@ -13,12 +13,14 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
   // Always start with front side showing
   const [isFlipped, setIsFlipped] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
+  const [rotationY, setRotationY] = useState(0);
   const contactInfo = getContactInfo(card.person);
   
   // Reset flip state when card becomes active or when card changes
   useEffect(() => {
     setIsFlipped(false);
     setIsAnimating(false);
+    setRotationY(0);
   }, [card.id, isActive]);
   
   // Add timestamp to URL so connection time is fixed when QR code is scanned
@@ -34,9 +36,10 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
     }
   };
   
-  // Control face visibility: show both during animation, only active face after
-  const showFront = !isFlipped || isAnimating;
-  const showBack = isFlipped || isAnimating;
+  // Control face visibility based on rotation progress
+  // Front is visible when rotation < 90 degrees, back is visible when rotation > 90 degrees
+  const showFront = rotationY < 90;
+  const showBack = rotationY > 90;
 
   return (
     <div 
@@ -54,6 +57,11 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
         initial={{ rotateY: 0 }}
         animate={{ rotateY: isFlipped ? 180 : 0 }}
         transition={{ duration: 0.6, ease: "easeInOut" }}
+        onUpdate={(latest) => {
+          if (typeof latest.rotateY === 'number') {
+            setRotationY(Math.abs(latest.rotateY));
+          }
+        }}
         onAnimationComplete={() => setIsAnimating(false)}
         onClick={handleTap}
         data-testid={`card-${card.id}`}
