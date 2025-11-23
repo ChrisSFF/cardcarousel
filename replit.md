@@ -119,6 +119,7 @@ Preferred communication style: Simple, everyday language.
 **Image Optimization**: Profile photos converted to WebP format for 50-70% file size reduction:
 - Christian's profile: 34KB JPG → 17KB WebP (50% smaller)
 - Reem's profile: 521KB JPG → 157KB WebP (70% smaller)
+- Patrick's profile: 102KB JPG → 37KB WebP (64% smaller)
 - Images use `<picture>` element with WebP source and JPEG fallback for browser compatibility
 
 **Loading Strategy**:
@@ -140,16 +141,24 @@ Preferred communication style: Simple, everyday language.
 - **Stack Display**: Shows 2 cards at once (top card + next card slightly behind for depth effect)
 - **Swipe Animation**: Top card exits via drag gesture, moves to bottom of array for infinite cycling
 - **Flip Animation**: 3D CSS transform with backface-visibility for card flip effect
+- **Navigation**: QR code and "View Contact Details" button both navigate to contact details page without triggering flip
 
 **Key Technical Solutions**:
-1. **Rotation-Based Face Rendering**: Only one card face visible at any time during flip animation
+1. **Clickable Navigation** (Added for usability):
+   - QR code div and "View Contact Details" button both navigate to contact details page
+   - Use `handleNavigateToContact` with `stopPropagation()` to prevent flip animation
+   - Proper TypeScript typing with `React.MouseEvent<HTMLDivElement | HTMLButtonElement>`
+   - Memoized timestamp ensures QR codes don't flicker, used only for external scans
+   - In-app navigation uses clean paths without query parameters
+
+2. **Rotation-Based Face Rendering**: Only one card face visible at any time during flip animation
    - Uses Framer Motion's `onUpdate` callback to track rotation angle in real-time
    - `showFront = rotationY < 90` - front visible when rotation less than 90 degrees
    - `showBack = rotationY > 90` - back visible when rotation exceeds 90 degrees
    - Ensures clean flip transition with no overlap between front and back faces
    - Ensures Playwright test compatibility and accessibility (only active face in visible DOM)
 
-2. **Render Version Counter**: Forces complete component remount after swipes
+3. **Render Version Counter**: Forces complete component remount after swipes
    - Incremented in key: `key={${card.id}-${index}-${renderVersion}}`
    - Prevents state bleed between card positions
    - Critical for 2-card stacks where both cards always in visible array
