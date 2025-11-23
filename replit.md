@@ -70,8 +70,15 @@ Preferred communication style: Simple, everyday language.
   - RentalReady (Co-Founder & Chairman)
   
 - **Reem Al Khatib** (`/reem`):
-  - Yield Properties (Co-Founder & CEO) - Logo styled with brand colors: rgb(26, 26, 26), League Spartan font
-  - Yield Interiors (Co-Founder & CEO) - Custom logo image
+  - Yield Properties (Founder & CEO) - Logo styled with brand colors: rgb(26, 26, 26), League Spartan font
+  - Yield Properties Crypto (Founder & CEO) - 15min free consultation
+  - Yield Interiors (Founder & CEO) - Custom logo image
+  
+- **Patrick Degen** (`/patrick`):
+  - Swiss Founders Fund (Partner)
+  - Propera (Co-Founder) - AI-Powered Drone Technology, black background promo card
+  - GuestReady (Co-Founder & CFO) - Voucher code: FRIENDOFPATRICK
+  - RentalReady (Co-Founder & CFO)
 
 **Data Flow**: Static data defined in `client/src/data/cards.ts` containing business cards and contact information organized by person. In production, this would be replaced with API-fetched data.
 
