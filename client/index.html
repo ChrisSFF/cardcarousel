@@ -24,9 +24,45 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=League+Spartan:wght@700&display=swap" rel="stylesheet">
     
-    <!-- Preload critical first-card resources for faster initial render -->
-    <link rel="preload" as="image" href="/sff-logo.png" />
-    <link rel="preload" as="image" href="/profile.jpg" />
+    <!-- Person-specific resource preloading based on URL -->
+    <script>
+      (function() {
+        // Extract person from URL path (e.g., /chris or /reem)
+        const person = window.location.pathname.split('/')[1] || 'chris';
+        
+        // Preload person-specific profile photo
+        if (person === 'reem') {
+          const link = document.createElement('link');
+          link.rel = 'preload';
+          link.as = 'image';
+          link.href = '/reem-profile.webp';
+          link.type = 'image/webp';
+          document.head.appendChild(link);
+          
+          // Preload yield logo
+          const logoLink = document.createElement('link');
+          logoLink.rel = 'preload';
+          logoLink.as = 'image';
+          logoLink.href = '/yield-interiors-logo.jpeg';
+          document.head.appendChild(logoLink);
+        } else {
+          // Default to chris
+          const link = document.createElement('link');
+          link.rel = 'preload';
+          link.as = 'image';
+          link.href = '/profile.webp';
+          link.type = 'image/webp';
+          document.head.appendChild(link);
+          
+          // Preload SFF logo
+          const logoLink = document.createElement('link');
+          logoLink.rel = 'preload';
+          logoLink.as = 'image';
+          logoLink.href = '/sff-logo.png';
+          document.head.appendChild(logoLink);
+        }
+      })();
+    </script>
     
     <style>
       /* Minimal loading styles to show immediately */

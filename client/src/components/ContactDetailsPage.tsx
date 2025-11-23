@@ -106,14 +106,18 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
         <div className="text-center space-y-4">
           <div className="flex justify-center">
             {contact.photoUrl ? (
-              <img
-                src={contact.photoUrl}
-                alt={`${contact.firstName} ${contact.lastName}`}
-                loading="eager"
-                decoding="async"
-                className="w-24 h-24 rounded-full border-2 border-border object-cover object-top"
-                data-testid="profile-photo"
-              />
+              <picture>
+                <source srcSet={contact.photoUrl} type="image/webp" />
+                <source srcSet={contact.photoUrl.replace('.webp', '.jpg')} type="image/jpeg" />
+                <img
+                  src={contact.photoUrl}
+                  alt={`${contact.firstName} ${contact.lastName}`}
+                  loading="eager"
+                  decoding="async"
+                  className="w-24 h-24 rounded-full border-2 border-border object-cover object-top"
+                  data-testid="profile-photo"
+                />
+              </picture>
             ) : (
               <div className="w-24 h-24 rounded-full bg-muted flex items-center justify-center text-4xl font-bold text-muted-foreground border-2 border-border">
                 {contact.firstName[0]}{contact.lastName[0]}
