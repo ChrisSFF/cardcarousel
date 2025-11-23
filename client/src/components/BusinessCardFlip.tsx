@@ -163,15 +163,6 @@ export function BusinessCardFlip({ card, isActive }: BusinessCardFlipProps) {
               </p>
             </div>
 
-            {/* View Contact Details Button */}
-            <button
-              onClick={handleNavigateToContact}
-              className="text-sm text-primary hover:underline font-medium"
-              data-testid={`link-contact-details-${card.id}`}
-            >
-              View Contact Details
-            </button>
-
             {/* Tap hint */}
             {card.promo && (
               <p className="text-xs text-muted-foreground mt-4">
