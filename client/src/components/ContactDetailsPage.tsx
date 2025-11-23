@@ -292,13 +292,13 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
                 <Card 
                   className="p-8 py-12 flex flex-col items-center justify-center cursor-pointer overflow-hidden relative"
                   style={{
-                    background: card.id === 'sff' 
+                    background: card.id === 'sff' || card.id === 'sff-patrick'
                       ? "linear-gradient(135deg, #E63946 0%, #C1121F 100%)"
                       : card.id === 'deskimo'
                       ? "linear-gradient(135deg, #1E6FD9 0%, #1557B0 100%)"
-                      : card.id === 'rentalready'
+                      : card.id === 'rentalready' || card.id === 'rentalready-patrick'
                       ? "linear-gradient(135deg, #3D4F6D 0%, #2C3A52 100%)"
-                      : card.id === 'yield-properties' || card.id === 'yield-properties-crypto' || card.id === 'yield-interiors'
+                      : card.id === 'yield-properties' || card.id === 'yield-properties-crypto' || card.id === 'yield-interiors' || card.id === 'propera'
                       ? "#000000"
                       : "linear-gradient(135deg, #8B3A4A 0%, #6B2A3A 100%)"
                   }}
@@ -353,14 +353,14 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
                     {/* Voucher code or additional text */}
                     {card.promo.voucherCode && (
                       <div className="text-center space-y-2 mt-4">
-                        {card.id === 'sff' || card.id === 'rentalready' || card.id === 'yield-properties' || card.id === 'yield-properties-crypto' || card.id === 'yield-interiors' ? (
+                        {card.id === 'sff' || card.id === 'sff-patrick' || card.id === 'rentalready' || card.id === 'rentalready-patrick' || card.id === 'yield-properties' || card.id === 'yield-properties-crypto' || card.id === 'yield-interiors' || card.id === 'propera' ? (
                           <p className="text-sm opacity-95 max-w-xs mx-auto leading-relaxed whitespace-pre-line">
                             {card.promo.voucherCode}
                           </p>
                         ) : (
                           <>
                             <p className="text-xs uppercase tracking-wider opacity-90">
-                              {card.id === 'guestready' ? "15% off your next stay, use code" : "Voucher Code"}
+                              {card.id === 'guestready' || card.id === 'guestready-patrick' ? "15% off your next stay, use code" : "Voucher Code"}
                             </p>
                             <div className="bg-white/20 backdrop-blur-sm px-6 py-3 rounded-lg border border-white/30">
                               <code className="text-2xl font-mono font-bold tracking-wider">
@@ -393,7 +393,8 @@ export function ContactDetailsPage({ card, contact }: ContactDetailsPageProps) {
             >
               <ChevronRight className="w-4 h-4" />
               <p className="text-sm font-medium">
-                {card.id === 'sff' ? 'Tap to see more info on SFF' : 
+                {card.id === 'sff' || card.id === 'sff-patrick' ? 'Tap to see more info on SFF' : 
+                 card.id === 'propera' ? 'Tap to see more info on Propera' :
                  card.id === 'yield-properties' ? 'Interested in learning more?' :
                  card.id === 'yield-properties-crypto' ? 'Don\'t FOMO' :
                  card.id === 'yield-interiors' ? 'Reimagine your space' :
