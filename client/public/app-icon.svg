@@ -1,0 +1,15 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="512" height="512" rx="114" fill="white"/>
+  
+  <!-- Business card icon -->
+  <rect x="96" y="176" width="320" height="160" rx="16" fill="none" stroke="#1a1a1a" stroke-width="16"/>
+  
+  <!-- Profile circle -->
+  <circle cx="160" cy="256" r="32" fill="none" stroke="#1a1a1a" stroke-width="12"/>
+  
+  <!-- Contact lines -->
+  <line x1="224" y1="224" x2="368" y2="224" stroke="#1a1a1a" stroke-width="12" stroke-linecap="round"/>
+  <line x1="224" y1="256" x2="368" y2="256" stroke="#1a1a1a" stroke-width="12" stroke-linecap="round"/>
+  <line x1="224" y1="288" x2="320" y2="288" stroke="#1a1a1a" stroke-width="12" stroke-linecap="round"/>
+</svg>
