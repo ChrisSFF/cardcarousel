@@ -170,7 +170,7 @@ export const businessCards: BusinessCard[] = [
       title: "AI-Powered Drone Technology",
       description: "Lassen Sie ihr Gebäude durch Propera scannen",
       qrCodeUrl: "https://propera.ch",
-      voucherCode: "Wir erkennen Fassadenprobleme auf den Millimeter genau! 🚁🔎",
+      voucherCode: "Wir erkennen Fassadenprobleme auf den Millimeter genau!",
     },
   },
   {
